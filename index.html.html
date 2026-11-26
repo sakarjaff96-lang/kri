@@ -1,0 +1,2559 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>داشبۆردی دۆخی مرۆیی | هەرێمی کوردستان</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" crossorigin="anonymous"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700;800&display=swap');
+
+  :root {
+    --navy-dark: #1E3A5F;
+    --royal-blue: #2B6CB0;
+    --ice-blue: #EBF3FA;
+    --gold-accent: #D97706;
+    --gold-bright: #EAB308;
+    --gold-tint: #FEF6E4;
+    --bg-sky: #EAF2FA;
+    --bg-mid: #F4F7FB;
+    --bg-cream: #FCF8EE;
+    --card-bg: #FFFFFF;
+    --card-border: #D0DFEE;
+    --text-main: #1E3A5F;
+    --text-muted: #4A6583;
+    --row-alt: #F6FAFE;
+    --alert-coral: #C84B31;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, var(--bg-sky) 0%, var(--bg-mid) 50%, var(--bg-cream) 100%) fixed;
+    min-height: 100vh;
+    color: var(--text-main);
+    direction: rtl;
+    line-height: 1.5;
+    padding: 16px 14px 30px;
+  }
+
+  .sheet {
+    max-width: 1440px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, var(--bg-sky) 0%, var(--bg-mid) 50%, var(--bg-cream) 100%);
+    border: 1.5px solid var(--card-border);
+    border-radius: 18px;
+    box-shadow: 0 12px 32px rgba(30, 58, 95, 0.10);
+    padding: 20px 24px 28px;
+  }
+
+  /* 1. Full-Width Royal Government Navy Header Banner */
+  .hero-meta-strip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 18px 24px;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--royal-blue) 100%);
+    border-bottom: 4px solid var(--gold-bright);
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(30, 58, 95, 0.16);
+    color: #FFFFFF;
+  }
+
+  .meta-title {
+    font-size: 25px;
+    font-weight: 800;
+    color: #FFFFFF;
+    line-height: 1.25;
+  }
+
+  .meta-sub {
+    font-size: 13.5px;
+    color: #E2EEFA;
+    margin-top: 3px;
+    font-weight: 400;
+  }
+
+  .ctrl-group {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .period-tag {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy-dark);
+    background: var(--gold-tint);
+    border: 1.5px solid var(--gold-bright);
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+
+  .btn-action {
+    background: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 10px;
+    padding: 7px 13px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn-action:hover { background: rgba(255, 255, 255, 0.24); }
+
+  .btn-gold {
+    background: var(--gold-bright);
+    color: var(--navy-dark);
+    border: none;
+    border-radius: 10px;
+    padding: 7px 14px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(234, 179, 8, 0.35);
+    transition: opacity 0.15s;
+  }
+  .btn-gold:hover { opacity: 0.92; }
+
+  /* Collapsible External Color Customizer Panel */
+  .ext-color-panel {
+    display: none;
+    background: #FFFFFF;
+    border: 1.5px solid var(--royal-blue);
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 8px 24px rgba(30, 58, 95, 0.12);
+  }
+  .ext-color-panel.open { display: block; }
+  .ext-color-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1.5px solid var(--card-border);
+  }
+  .ext-color-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .ext-c-tab {
+    background: var(--row-alt);
+    border: 1px solid var(--card-border);
+    color: var(--navy-dark);
+    border-radius: 999px;
+    padding: 5px 13px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .ext-c-tab:hover { background: var(--ice-blue); border-color: var(--royal-blue); }
+  .ext-c-tab.active {
+    background: var(--navy-dark);
+    color: #FFFFFF;
+    border-color: var(--gold-bright);
+  }
+  .ext-c-section { display: none; }
+  .ext-c-section.active { display: block; }
+
+  .preset-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--card-border);
+  }
+  .preset-btn {
+    background: var(--ice-blue);
+    border: 1px solid var(--royal-blue);
+    color: var(--navy-dark);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .preset-btn:hover { background: var(--royal-blue); color: #FFFFFF; }
+
+  .color-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 10px;
+  }
+  .color-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #FFFFFF;
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--navy-dark);
+  }
+  .color-item input[type="color"] {
+    width: 30px;
+    height: 24px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  /* 2. Three Unified Summary KPI Cards in One Row Below Header */
+  .hero-top-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    align-items: stretch;
+    margin-bottom: 16px;
+  }
+
+  .hero-box-idp,
+  .hero-box-ref,
+  .hero-box-total {
+    background: #EAF2FA;
+    border: 2px solid #2B6CB0;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(30, 58, 95, 0.08);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .hero-label {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1E3A5F;
+  }
+
+  .hero-num {
+    font-size: 24px;
+    font-weight: 800;
+    color: #1E3A5F;
+  }
+
+  /* 3. Harmonious 4 Pill Tabs */
+  .seg-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .seg-tab {
+    padding: 11px 14px;
+    text-align: center;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1.5px solid var(--card-border);
+    border-radius: 999px;
+    background: var(--card-bg);
+    color: var(--navy-dark);
+    box-shadow: 0 3px 10px rgba(30, 58, 95, 0.05);
+    transition: all 0.18s ease;
+  }
+
+  .seg-tab:hover {
+    border-color: var(--royal-blue);
+    background: var(--ice-blue);
+  }
+
+  .seg-tab.active {
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--royal-blue) 100%);
+    color: #FFFFFF;
+    border-color: var(--gold-bright);
+    box-shadow: 0 5px 14px rgba(30, 58, 95, 0.16);
+  }
+
+  .page {
+    display: none;
+    border-radius: 16px;
+    padding: 16px;
+    transition: background-color 0.2s ease;
+  }
+  .page.active { display: block; }
+
+  /* Crisp White Cards & Containers */
+  .main-two-col {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+
+  .col-block, .panel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: 0 4px 12px rgba(30, 58, 95, 0.06);
+  }
+
+  .goal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 4px 8px 4px;
+    width: 100%;
+  }
+  .goal-header.blue-ul { border-bottom: 2.5px solid var(--royal-blue); }
+  .goal-header.gold-ul { border-bottom: 2.5px solid var(--gold-accent); }
+
+  .goal-lbl { font-size: 17.5px; font-weight: 700; color: var(--navy-dark); text-align: right; }
+  .goal-val { font-size: 23px; font-weight: 800; color: var(--royal-blue); }
+  .goal-header.gold-ul .goal-val { color: var(--gold-accent); }
+
+  .sub-chart-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--navy-dark);
+    margin-bottom: 8px;
+    padding-right: 4px;
+    text-align: right;
+  }
+
+  /* Horizontal Progress Bars */
+  .rank-list { display: flex; flex-direction: column; gap: 7px; }
+  .rank-row {
+    display: grid;
+    grid-template-columns: 145px 1fr;
+    gap: 10px;
+    align-items: center;
+    font-size: 12px;
+  }
+  .rank-name {
+    color: var(--navy-dark);
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .rank-track {
+    background: var(--ice-blue);
+    height: 24px;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+  }
+  .rank-fill-blue {
+    background: linear-gradient(90deg, var(--navy-dark) 0%, var(--royal-blue) 100%);
+    height: 100%;
+    border-radius: 8px;
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 8px;
+    white-space: nowrap;
+  }
+  .rank-fill-gold {
+    background: linear-gradient(90deg, var(--gold-accent) 0%, var(--gold-bright) 100%);
+    height: 100%;
+    border-radius: 8px;
+    color: var(--navy-dark);
+    font-weight: 700;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 8px;
+    white-space: nowrap;
+  }
+
+  /* Right Column Boxed Cards */
+  .framed-box {
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 12px 16px;
+    background: var(--gold-tint);
+  }
+
+  .framed-big-center {
+    text-align: center;
+    font-size: 27px;
+    font-weight: 800;
+    color: var(--navy-dark);
+    padding: 2px 0;
+  }
+
+  .arc-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .arc-card {
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 10px 14px;
+    background: var(--row-alt);
+  }
+
+  .arc-card-title { font-size: 12.5px; font-weight: 700; color: var(--navy-dark); margin-bottom: 4px; text-align: right; }
+  .arc-canvas-wrap { position: relative; height: 115px; width: 100%; }
+  .arc-center-text {
+    text-align: center;
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--navy-dark);
+    margin-top: -18px;
+  }
+  .arc-sub-stat {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-top: 6px;
+  }
+
+  .chart-wrap { position: relative; height: 205px; width: 100%; padding: 4px 6px; }
+  .chart-wrap.tall { height: 275px; width: 100%; padding: 4px 6px; }
+
+  /* Bottom 4-Column KPI Strip */
+  .bottom-kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-top: 6px;
+  }
+
+  .bottom-kpi {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 12px 16px;
+    box-shadow: 0 4px 12px rgba(30, 58, 95, 0.05);
+  }
+  .bottom-kpi.ul-blue { border-bottom: 3.5px solid var(--royal-blue); }
+  .bottom-kpi.ul-gold { border-bottom: 3.5px solid var(--gold-accent); }
+
+  .bk-title { font-size: 13.5px; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; }
+  .bk-main-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .bk-val { font-size: 21px; font-weight: 800; color: var(--navy-dark); }
+  .bk-delta { font-size: 11.5px; color: var(--text-muted); }
+
+  /* Slicers & Modern Rounded Tables */
+  .slicer-row {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 10px 16px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(30, 58, 95, 0.05);
+  }
+  .slicer-btns { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .s-btn {
+    background: var(--row-alt);
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    color: var(--navy-dark);
+    padding: 5px 14px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .s-btn:hover { background: var(--ice-blue); border-color: var(--royal-blue); }
+  .s-btn.active {
+    background: var(--gold-bright);
+    border-color: var(--gold-accent);
+    color: var(--navy-dark);
+    font-weight: 700;
+  }
+
+  .table-wrap {
+    overflow: hidden;
+    overflow-x: auto;
+    border-radius: 14px;
+    border: 1px solid var(--card-border);
+    box-shadow: 0 4px 12px rgba(30, 58, 95, 0.06);
+    background: var(--card-bg);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 12.5px;
+  }
+  th {
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--royal-blue) 100%);
+    color: #FFFFFF;
+    padding: 11px 14px;
+    text-align: center;
+    font-weight: 700;
+    border-bottom: 2.5px solid var(--gold-bright);
+  }
+  th:first-child { border-top-right-radius: 13px; }
+  th:last-child { border-top-left-radius: 13px; }
+
+  td {
+    padding: 10px 14px;
+    text-align: center;
+    border-bottom: 1px solid #E5EEF7;
+    color: var(--navy-dark);
+  }
+  tbody tr:nth-child(odd) td { background: #FFFFFF; }
+  tbody tr:nth-child(even) td { background: var(--row-alt); }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: var(--ice-blue); }
+  tr.sum-row td {
+    background: var(--gold-tint) !important;
+    font-weight: 800;
+    border-top: 2px solid var(--gold-accent);
+    color: var(--navy-dark);
+  }
+
+  .tag-idp {
+    background: var(--ice-blue);
+    color: var(--royal-blue);
+    border: 1px solid #BBD4EE;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .tag-ref {
+    background: var(--gold-tint);
+    color: var(--gold-accent);
+    border: 1px solid #F3D38C;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .foot-note {
+    margin-top: 16px;
+    padding-top: 10px;
+    border-top: 1px solid var(--card-border);
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--text-muted);
+  }
+
+  /* Editor Modal */
+  .modal-mask {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.58);
+    backdrop-filter: blur(3px);
+    z-index: 999;
+    overflow-y: auto;
+    padding: 24px 16px;
+  }
+  .modal-mask.open { display: flex; align-items: flex-start; justify-content: center; }
+  .modal-win {
+    background: #FFFFFF;
+    width: 100%;
+    max-width: 1060px;
+    margin: auto;
+    border: 2px solid var(--royal-blue);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 48px rgba(15, 23, 42, 0.28);
+  }
+  .modal-hdr {
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--royal-blue) 100%);
+    color: #FFFFFF;
+    padding: 15px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid var(--gold-bright);
+  }
+  .modal-hdr h2 { font-size: 17px; font-weight: 800; }
+  .modal-close {
+    background: rgba(255, 255, 255, 0.16);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 8px;
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-close:hover { background: rgba(255, 255, 255, 0.28); }
+
+  /* Distinct Rectangular Form Navigation Cards (Completely different from main pill tabs) */
+  .m-nav {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    padding: 12px 18px;
+    background: #EEF4FB;
+    border-bottom: 1.5px solid var(--card-border);
+  }
+  .m-nav-btn {
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1.5px solid #CBD5E1;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: var(--navy-dark);
+    text-align: center;
+    transition: all 0.15s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  }
+  .m-nav-btn:hover {
+    border-color: var(--royal-blue);
+    background: #F8FAFC;
+  }
+  .m-nav-btn.active {
+    background: var(--gold-tint);
+    border-color: var(--gold-accent);
+    border-bottom: 3px solid var(--gold-accent);
+    color: var(--navy-dark);
+    box-shadow: 0 3px 8px rgba(217, 119, 6, 0.15);
+  }
+
+  .m-body {
+    padding: 20px 22px;
+    max-height: 66vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: #FFFFFF;
+  }
+  .m-panel { display: none; }
+  .m-panel.active { display: block; }
+
+  .ed-sec-box {
+    background: #F8FBFF;
+    border: 1px solid #D5E3F2;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+  .ed-sec-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--royal-blue);
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed #CBD5E1;
+  }
+
+  .f-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+  }
+  .f-box { display: flex; flex-direction: column; gap: 5px; }
+  .f-box label { font-size: 12px; font-weight: 700; color: var(--navy-dark); }
+  .f-box input, .f-box select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1.5px solid #CBD5E1;
+    border-radius: 8px;
+    background: #FFFFFF;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--navy-dark);
+    transition: border-color 0.15s;
+  }
+  .f-box input:focus, .f-box select:focus {
+    outline: none;
+    border-color: var(--royal-blue);
+    box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.12);
+  }
+  .tbl-ed { width: 100%; table-layout: auto; }
+  .tbl-ed th { padding: 9px 8px; font-size: 12px; }
+  .tbl-ed td { padding: 7px 6px; }
+  .tbl-ed input, .tbl-ed select {
+    width: 100%;
+    min-width: 72px;
+    padding: 6px 8px;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    color: var(--navy-dark);
+    background: #FFFFFF;
+  }
+  .tbl-ed input:focus, .tbl-ed select:focus {
+    outline: none;
+    border-color: var(--royal-blue);
+  }
+  .btn-add {
+    background: var(--ice-blue);
+    border: 1.5px solid var(--royal-blue);
+    border-radius: 8px;
+    color: var(--navy-dark);
+    padding: 8px 16px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+  .btn-add:hover { background: var(--royal-blue); color: #FFFFFF; }
+  .btn-rm {
+    background: var(--alert-coral);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .m-ftr {
+    padding: 14px 22px;
+    background: #EEF4FB;
+    border-top: 1.5px solid var(--card-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .btn-navy-solid { background: var(--navy-dark); color: #FFFFFF; border: none; border-radius: 8px; padding: 8px 15px; font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+  .btn-navy-solid:hover { opacity: 0.92; }
+
+  @media (max-width: 768px) {
+    .m-nav { grid-template-columns: repeat(2, 1fr); }
+  }
+  .modal-mask.open { display: block; }
+  .modal-win {
+    background: #FFFFFF;
+    max-width: 980px;
+    margin: 0 auto;
+    border: 2px solid var(--royal-blue);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 14px 36px rgba(30, 58, 95, 0.24);
+  }
+  .modal-hdr {
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--royal-blue) 100%);
+    color: #FFFFFF;
+    padding: 13px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid var(--gold-bright);
+  }
+  .modal-hdr h2 { font-size: 16px; }
+  .modal-close {
+    background: rgba(255, 255, 255, 0.15);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 8px;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    font-size: 17px;
+  }
+  .m-nav { display: flex; background: var(--row-alt); border-bottom: 1px solid var(--card-border); overflow-x: auto; }
+  .m-nav-btn { padding: 10px 15px; font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; border: none; background: transparent; color: var(--navy-dark); white-space: nowrap; }
+  .m-nav-btn.active { background: #FFFFFF; border-bottom: 3px solid var(--gold-accent); color: var(--royal-blue); }
+  .m-body { padding: 18px 20px; max-height: 62vh; overflow-y: auto; }
+  .m-panel { display: none; }
+  .m-panel.active { display: block; }
+  .f-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .f-box { display: flex; flex-direction: column; gap: 4px; }
+  .f-box label { font-size: 12px; font-weight: 700; color: var(--navy-dark); }
+  .f-box input, .f-box select { padding: 7px 10px; border: 1px solid var(--card-border); border-radius: 8px; font-family: inherit; font-size: 12px; color: var(--navy-dark); }
+  .tbl-ed input, .tbl-ed select { width: 100%; padding: 5px 6px; border: 1px solid var(--card-border); border-radius: 6px; font-family: inherit; font-size: 11.5px; text-align: center; color: var(--navy-dark); }
+  .btn-add { background: var(--ice-blue); border: 1px solid var(--royal-blue); border-radius: 10px; color: var(--navy-dark); padding: 7px 14px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; margin-top: 8px; }
+  .btn-rm { background: var(--alert-coral); color: #FFFFFF; border: none; border-radius: 6px; padding: 3px 8px; cursor: pointer; }
+  .m-ftr { padding: 13px 20px; background: var(--row-alt); border-top: 1px solid var(--card-border); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .btn-navy-solid { background: var(--navy-dark); color: #FFFFFF; border: none; border-radius: 10px; padding: 7px 14px; font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+
+  .toast-msg {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: var(--navy-dark);
+    color: #FFFFFF;
+    border-right: 4px solid var(--gold-bright);
+    padding: 11px 18px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    z-index: 2000;
+    display: none;
+    box-shadow: 0 6px 18px rgba(30, 58, 95, 0.25);
+  }
+
+  .print-chart-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  @media (max-width: 960px) {
+    .hero-top-grid, .main-two-col, .bottom-kpi-strip, .seg-tabs { grid-template-columns: 1fr; }
+    .arc-pair { grid-template-columns: 1fr; }
+  }
+
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; color-adjust: exact !important; }
+
+  @media print {
+    @page { size: A3 landscape; margin: 8mm; }
+    html, body {
+      background: #FFFFFF !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      min-height: 0 !important;
+    }
+    .sheet {
+      margin: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
+      background: #FFFFFF !important;
+      padding: 6px 10px !important;
+      max-width: 100% !important;
+    }
+    .ctrl-group, .slicer-row, .modal-mask, .toast-msg, .ext-color-panel { display: none !important; }
+    .hero-meta-strip {
+      padding: 10px 16px !important;
+      margin-bottom: 10px !important;
+      box-shadow: none !important;
+    }
+    .meta-title { font-size: 19px !important; }
+    .hero-top-grid {
+      grid-template-columns: repeat(3, 1fr) !important;
+      gap: 10px !important;
+      margin-bottom: 10px !important;
+    }
+    .hero-box-idp, .hero-box-ref, .hero-box-total {
+      padding: 8px 14px !important;
+      box-shadow: none !important;
+    }
+    .hero-label, .hero-num { font-size: 15px !important; }
+    .seg-tabs {
+      grid-template-columns: repeat(4, 1fr) !important;
+      margin-bottom: 10px !important;
+    }
+    .seg-tab { padding: 6px 8px !important; font-size: 11px !important; box-shadow: none !important; }
+    .main-two-col {
+      grid-template-columns: 1.05fr 1fr !important;
+      gap: 12px !important;
+      margin-bottom: 10px !important;
+    }
+    .col-block, .panel {
+      padding: 10px 14px !important;
+      gap: 8px !important;
+      box-shadow: none !important;
+      break-inside: avoid !important;
+    }
+    .goal-lbl, .goal-val { font-size: 15px !important; }
+    .chart-wrap { height: 135px !important; }
+    .chart-wrap.tall { height: 165px !important; }
+    .arc-canvas-wrap { height: 82px !important; }
+    .framed-big-center { font-size: 18px !important; }
+    .bottom-kpi-strip {
+      grid-template-columns: repeat(4, 1fr) !important;
+      gap: 10px !important;
+    }
+    .bottom-kpi { padding: 7px 10px !important; box-shadow: none !important; }
+    .bk-val { font-size: 15px !important; }
+    .table-wrap { overflow: visible !important; box-shadow: none !important; }
+    th, td { padding: 5px 8px !important; font-size: 10.5px !important; }
+  }
+</style>
+</head>
+<body style="background: linear-gradient(135deg, rgb(234, 242, 250) 0%, rgb(244, 247, 251) 50%, rgb(252, 248, 238) 100%) fixed;">
+
+<div class="sheet" style="background: linear-gradient(135deg, rgb(234, 242, 250) 0%, rgb(244, 247, 251) 50%, rgb(252, 248, 238) 100%);">
+  <!-- 1. FULL-WIDTH ROYAL GOVERNMENT NAVY HEADER BANNER -->
+  <div class="hero-meta-strip">
+    <div>
+      <div class="meta-title" id="disp-title">داشبۆردی دۆخی مرۆیی</div>
+      <div class="meta-sub" id="disp-subtitle">وەزارەتی ناوخۆی هەرێمی کوردستان · ناوەندی هاوبەشی هەماهەنگی قەیرانەکان (JCC)</div>
+    </div>
+    <div class="ctrl-group">
+      <span class="period-tag" id="disp-period">تەمموزی ٢٠٢٦ | July 2026</span>
+      <button class="btn-action" id="toggleColorBarBtn" type="button">🎨 ڕەنگەکان</button>
+      <button class="btn-action" id="openEditorBtn" type="button">✏️ دەستکاریکردنی داتاکان</button>
+      <button class="btn-gold" id="printBtn" type="button">🖨️ پرێنت A3</button>
+      <button class="btn-action" id="topDownloadBtn" type="button">💾 دابەزاندن</button>
+    </div>
+  </div>
+
+  <!-- COLLAPSIBLE EXTERNAL COLOR PANEL -->
+  <div class="ext-color-panel" id="extColorPanel">
+    <div class="ext-color-header">
+      <div class="ext-color-tabs" id="extColorTabsBar">
+        <button class="ext-c-tab" type="button" data-csec="csec-general">سندوقەکان و باکگراوند</button>
+        <button class="ext-c-tab" type="button" data-csec="csec-overview">١. گشتی و پای چارتەکان</button>
+        <button class="ext-c-tab" type="button" data-csec="csec-geo">٢. دابەشکردنی جوگرافی</button>
+        <button class="ext-c-tab" type="button" data-csec="csec-camps">٣. کەمپەکان</button>
+        <button class="ext-c-tab active" type="button" data-csec="csec-funding">٤. تێچوو و بودجە</button>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button class="btn-navy-solid" id="resetColorsOnlyBtn" type="button" style="padding:5px 11px; font-size:11.5px;">گەڕاندنەوەی ڕەنگەکان</button>
+        <button class="btn-gold" id="closeColorBarBtn" type="button" style="padding:5px 12px; font-size:11.5px;">✕ داخستن</button>
+      </div>
+    </div>
+
+    <div id="csec-general" class="ext-c-section">
+      <div class="preset-bar">
+        <strong style="font-size:11.5px; color:var(--navy-dark);">شێوازی ئامادەکراوی باکگراوند:</strong>
+        <button class="preset-btn" type="button" data-bg1="#EAF2FA" data-bg2="#FCF8EE">شینی ئاسمانی و زێڕین</button>
+        <button class="preset-btn" type="button" data-bg1="#E3EFFB" data-bg2="#EEF6FD">شینی فێنک</button>
+        <button class="preset-btn" type="button" data-bg1="#FDF8EC" data-bg2="#F6EFE0">زێڕینی گەرم</button>
+        <button class="preset-btn" type="button" data-bg1="#F1F5F9" data-bg2="#E2E8F0">خۆڵەمێشی سووک</button>
+      </div>
+      <div class="color-grid">
+        <label class="color-item"><span>باکگراوندی ٣ سندوقەکە</span><input type="color" id="hero-box-bg" value="#EAF2FA"></label>
+        <label class="color-item"><span>چوارچێوەی ٣ سندوقەکە</span><input type="color" id="hero-box-border" value="#2B6CB0"></label>
+        <label class="color-item"><span>نووسینی ٣ سندوقەکە</span><input type="color" id="hero-box-text" value="#1E3A5F"></label>
+        <label class="color-item"><span>باکگراوندی لاپەڕە (سەرەتا)</span><input type="color" id="sheet-bg-start" value="#EAF2FA"></label>
+        <label class="color-item"><span>باکگراوندی لاپەڕە (کۆتایی)</span><input type="color" id="sheet-bg-end" value="#FCF8EE"></label>
+      </div>
+    </div>
+
+    <div id="csec-overview" class="ext-c-section">
+      <div class="color-grid">
+        <label class="color-item"><span>ڕەنگی پای چارتی ئاوارەکان (IDP)</span><input type="color" id="tc-overview-pie1" value="#2B6CB0"></label>
+        <label class="color-item"><span>ڕەنگی پای چارتی پەنابەران</span><input type="color" id="tc-overview-pie2" value="#D97706"></label>
+        <label class="color-item"><span>باکگراوندی تابەکە</span><input type="color" id="tc-overview-bg" value="#F4F8FD"></label>
+        <label class="color-item"><span>سەردێڕی خشتەکان</span><input type="color" id="tc-overview-th" value="#1E3A5F"></label>
+        <label class="color-item"><span>ڕەنگی سەرەکی چارتەکان</span><input type="color" id="tc-overview-c1" value="#2B6CB0"></label>
+        <label class="color-item"><span>ڕەنگی لاوەکی چارتەکان</span><input type="color" id="tc-overview-c2" value="#D97706"></label>
+      </div>
+    </div>
+
+    <div id="csec-geo" class="ext-c-section">
+      <div class="color-grid">
+        <label class="color-item"><span>باکگراوندی تابەکە</span><input type="color" id="tc-geo-bg" value="#F4F8FD"></label>
+        <label class="color-item"><span>سەردێڕی خشتەکان</span><input type="color" id="tc-geo-th" value="#1E3A5F"></label>
+        <label class="color-item"><span>ڕەنگی سەرەکی چارتەکان</span><input type="color" id="tc-geo-c1" value="#2B6CB0"></label>
+        <label class="color-item"><span>ڕەنگی لاوەکی چارتەکان</span><input type="color" id="tc-geo-c2" value="#EAB308"></label>
+      </div>
+    </div>
+
+    <div id="csec-camps" class="ext-c-section">
+      <div class="color-grid">
+        <label class="color-item"><span>باکگراوندی تابەکە</span><input type="color" id="tc-camps-bg" value="#F4F8FD"></label>
+        <label class="color-item"><span>سەردێڕی خشتەکان</span><input type="color" id="tc-camps-th" value="#1E3A5F"></label>
+        <label class="color-item"><span>ڕەنگی سەرەکی چارتەکان</span><input type="color" id="tc-camps-c1" value="#2B6CB0"></label>
+        <label class="color-item"><span>ڕەنگی لاوەکی چارتەکان</span><input type="color" id="tc-camps-c2" value="#D97706"></label>
+      </div>
+    </div>
+
+    <div id="csec-funding" class="ext-c-section active">
+      <div class="color-grid">
+        <label class="color-item"><span>باکگراوندی تابەکە</span><input type="color" id="tc-funding-bg" value="#F4F8FD"></label>
+        <label class="color-item"><span>سەردێڕی خشتەکان</span><input type="color" id="tc-funding-th" value="#1E3A5F"></label>
+        <label class="color-item"><span>ڕەنگی سەرەکی چارتەکان</span><input type="color" id="tc-funding-c1" value="#2B6CB0"></label>
+        <label class="color-item"><span>ڕەنگی لاوەکی چارتەکان</span><input type="color" id="tc-funding-c2" value="#EAB308"></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. THREE UNIFIED SUMMARY KPI CARDS IN ONE ROW BELOW HEADER -->
+  <div class="hero-top-grid">
+    <div class="hero-box-idp" style="background-color: rgb(234, 242, 250); border-color: rgb(43, 108, 176);">
+      <span class="hero-label" style="color: rgb(30, 58, 95);">کۆی ئاوارەکان</span>
+      <span class="hero-num" id="hero-idp-val" style="color: rgb(30, 58, 95);">٥٦٩,٣١٠</span>
+    </div>
+    <div class="hero-box-ref" style="background-color: rgb(234, 242, 250); border-color: rgb(43, 108, 176);">
+      <span class="hero-label" style="color: rgb(30, 58, 95);">کۆی پەنابەران</span>
+      <span class="hero-num" id="hero-ref-val" style="color: rgb(30, 58, 95);">٢٧٣,٩٩٠</span>
+    </div>
+    <div class="hero-box-total" style="background-color: rgb(234, 242, 250); border-color: rgb(43, 108, 176);">
+      <span class="hero-label" style="color: rgb(30, 58, 95);">کۆی گشتی</span>
+      <span class="hero-num" id="hero-tot-val" style="color: rgb(30, 58, 95);">٨٤٣,٣٠٠</span>
+    </div>
+  </div>
+
+  <!-- 3. FOUR HARMONIOUS PILL TABS -->
+  <div class="seg-tabs" id="mainSegTabs">
+    <button class="seg-tab active" type="button" data-page="overview">گشتی</button>
+    <button class="seg-tab" type="button" data-page="geo">دابەشکردنی جوگرافی</button>
+    <button class="seg-tab" type="button" data-page="camps" id="tab-camps-label">کەمپەکان (٢٧ کەمپ)</button>
+    <button class="seg-tab" type="button" data-page="funding">تێچوو و بودجە</button>
+  </div>
+
+  <!-- ==================== PAGE 1: OVERVIEW ==================== -->
+  <div id="overview" class="page active" style="background-color: rgb(25, 115, 225);">
+    <div class="main-two-col">
+      <!-- LEFT COLUMN -->
+      <div class="col-block">
+        <div class="goal-header blue-ul" style="border-bottom-color: rgb(10, 74, 143);">
+          <span class="goal-lbl">کۆی گشتی دانیشتووان</span>
+          <span class="goal-val" id="ov-tot-ind">٨٤٣,٣٠٠</span>
+        </div>
+
+        <div>
+          <div class="sub-chart-title">گەورەترین کەمپەکانی ئاوارەکان (IDP) بەپێی تاک</div>
+          <div class="rank-list" id="ov-top-idp-bars"><div class="rank-row"><div class="rank-name" title="کەبەرتۆ">کەبەرتۆ</div><div class="rank-track"><div class="rank-fill-blue" style="width: 100%; background: rgb(10, 74, 143);">١٦,٨٩٠ (16.9K)</div></div></div><div class="rank-row"><div class="rank-name" title="چەم مەشکۆ">چەم مەشکۆ</div><div class="rank-track"><div class="rank-fill-blue" style="width: 90%; background: rgb(10, 74, 143);">١٥,١٦٣ (15.2K)</div></div></div><div class="rank-row"><div class="rank-name" title="خانکی">خانکی</div><div class="rank-track"><div class="rank-fill-blue" style="width: 61%; background: rgb(10, 74, 143);">١٠,٣٠٥ (10.3K)</div></div></div><div class="rank-row"><div class="rank-name" title="شاریە">شاریە</div><div class="rank-track"><div class="rank-fill-blue" style="width: 55%; background: rgb(10, 74, 143);">٩,٣٢٤ (9.3K)</div></div></div><div class="rank-row"><div class="rank-name" title="ئیسیان">ئیسیان</div><div class="rank-track"><div class="rank-fill-blue" style="width: 49%; background: rgb(10, 74, 143);">٨,٢٩٨ (8.3K)</div></div></div></div>
+        </div>
+
+        <div>
+          <div class="sub-chart-title">دابەشکردنی دانیشتووان و نەتەوەکان بەپێی پارێزگا</div>
+          <div class="chart-wrap"><canvas id="chartOvComboLeft" style="box-sizing: border-box; height: 197px; width: 632px;" width="791" height="246"></canvas></div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div class="col-block">
+        <div class="goal-header gold-ul" style="border-bottom-color: rgb(217, 119, 6);">
+          <span class="goal-lbl">کۆی خێزانەکان</span>
+          <span class="goal-val" id="ov-tot-fam">١٩٣,١٦٣</span>
+        </div>
+
+        <div class="framed-box">
+          <div class="sub-chart-title" style="text-align:center;">کۆی گشتی پەنابەران (تاک)</div>
+          <div class="framed-big-center" id="ov-ref-center">٢٧٣,٩٩٠</div>
+        </div>
+
+        <div class="arc-pair">
+          <div class="arc-card">
+            <div class="arc-card-title">ڕێژەی ئاوارەکان (IDP)</div>
+            <div class="arc-canvas-wrap"><canvas id="gaugeIdp" style="box-sizing: border-box; height: 115px; width: 269px;" width="336" height="143"></canvas></div>
+            <div class="arc-center-text" id="gauge-idp-pct">٦٨٪</div>
+            <div class="arc-sub-stat">
+              <span>خێزان: <strong id="gauge-idp-fam">١١٤,٦٩٠</strong></span>
+              <span>کەمپ: <strong id="gauge-idp-camps">١٨</strong></span>
+            </div>
+          </div>
+          <div class="arc-card">
+            <div class="arc-card-title">ڕێژەی پەنابەران</div>
+            <div class="arc-canvas-wrap"><canvas id="gaugeRef" style="box-sizing: border-box; height: 115px; width: 269px;" width="336" height="143"></canvas></div>
+            <div class="arc-center-text" id="gauge-ref-pct">٣٢٪</div>
+            <div class="arc-sub-stat">
+              <span>خێزان: <strong id="gauge-ref-fam">٧٨,٧٤٣</strong></span>
+              <span>کەمپ: <strong id="gauge-ref-camps">٩</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="sub-chart-title">دابەشکردنی پەنابەران بەپێی نەتەوە و قۆناغ</div>
+          <div class="chart-wrap"><canvas id="chartOvStepRight" style="box-sizing: border-box; height: 197px; width: 600px;" width="750" height="246"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM 4-COLUMN KPI STRIP -->
+    <div class="bottom-kpi-strip">
+      <div class="bottom-kpi ul-blue">
+        <div class="bk-title">ئاوارەی نوێ</div>
+        <div class="bk-main-row">
+          <span class="bk-val" id="bk-new-idp">٥</span>
+          <span class="bk-delta">تۆمارکراوی مانگ</span>
+        </div>
+      </div>
+      <div class="bottom-kpi ul-gold">
+        <div class="bk-title">ئاوارەی گەڕاوە</div>
+        <div class="bk-main-row">
+          <span class="bk-val" id="bk-ret-idp">٥٣</span>
+          <span class="bk-delta">گەڕانەوەی تۆمارکراو</span>
+        </div>
+      </div>
+      <div class="bottom-kpi ul-blue">
+        <div class="bk-title">پەنابەری نوێ</div>
+        <div class="bk-main-row">
+          <span class="bk-val" id="bk-new-ref">٨٦٨</span>
+          <span class="bk-delta">هاتووی نوێ</span>
+        </div>
+      </div>
+      <div class="bottom-kpi ul-gold">
+        <div class="bk-title">پەنابەری گەڕاوە</div>
+        <div class="bk-main-row">
+          <span class="bk-val" id="bk-ret-ref">٣٨٤</span>
+          <span class="bk-delta">گەڕاوەی تۆمارکراو</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:16px;">
+      <div class="goal-header gold-ul" style="border-bottom-color: rgb(217, 119, 6);"><span class="goal-lbl">کورتەی گشتی دانیشتووان</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="background: rgb(30, 58, 95);">جۆر</th><th style="background: rgb(30, 58, 95);">تاک</th><th style="background: rgb(30, 58, 95);">خێزان</th><th style="background: rgb(30, 58, 95);">ڕێژەی سەدی</th></tr></thead>
+          <tbody id="overview-summary-tbody"><tr><td>ئاوارەکان (IDPs)</td><td>٥٦٩,٣١٠</td><td>١١٤,٦٩٠</td><td>٦٨٪</td></tr><tr><td>پەنابەران</td><td>٢٧٣,٩٩٠</td><td>٧٨,٧٤٣</td><td>٣٢٪</td></tr><tr class="sum-row"><td>کۆی گشتی</td><td>٨٤٣,٣٠٠</td><td>١٩٣,١٦٣</td><td>١٠٠٪</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 2: GEOGRAPHICAL ==================== -->
+  <div id="geo" class="page" style="background-color: rgb(244, 248, 253);">
+    <div class="slicer-row">
+      <div class="slicer-btns" id="geoFilterGroup">
+        <strong style="font-size:12.5px; color:var(--navy-dark);">فلتەری پارێزگا:</strong>
+        <button class="s-btn active" type="button" data-gov="all">هەموو هەرێم</button>
+        <button class="s-btn" type="button" data-gov="Duhok">دهۆک</button>
+        <button class="s-btn" type="button" data-gov="Erbil">هەولێر</button>
+        <button class="s-btn" type="button" data-gov="Slemani">سلێمانی</button>
+      </div>
+    </div>
+
+    <div class="bottom-kpi-strip" id="geo-kpi-strip" style="margin-bottom:16px;"><div class="bottom-kpi ul-blue" id="geo-card-Duhok"><div class="bk-title">دهۆک (٤٤٪)</div><div class="bk-main-row"><span class="bk-val">٣٧٧,٤١٦</span><span class="bk-delta">IDP: ٢٨٦,٣١٣ · پەنابەر: ٨٥,٧٥١</span></div></div><div class="bottom-kpi ul-gold" id="geo-card-Erbil"><div class="bk-title">هەولێر (٤٠٪)</div><div class="bk-main-row"><span class="bk-val">٣٣١,٧٥٥</span><span class="bk-delta">IDP: ١٨٧,٤٢٧ · پەنابەر: ١٣٦,٤٦٧</span></div></div><div class="bottom-kpi ul-blue" id="geo-card-Slemani"><div class="bk-title">سلێمانی (١٦٪)</div><div class="bk-main-row"><span class="bk-val">١٣٤,١٢٩</span><span class="bk-delta">IDP: ٩٥,٥٧٠ · پەنابەر: ٣٤,٤٩٧</span></div></div></div>
+
+    <div class="main-two-col">
+      <div class="panel">
+        <div class="goal-header blue-ul" style="border-bottom-color: rgb(43, 108, 176);"><span class="goal-lbl">دابەشکردنی گشتی بەپێی پارێزگا</span></div>
+        <div class="chart-wrap tall"><canvas id="chartGovPie" style="box-sizing: border-box;" width="300"></canvas></div>
+      </div>
+      <div class="panel">
+        <div class="goal-header gold-ul" style="border-bottom-color: rgb(234, 179, 8);"><span class="goal-lbl">ئاوارە (IDP) و پەنابەر بەپێی پارێزگا</span></div>
+        <div class="chart-wrap tall"><canvas id="chartGovBar" style="box-sizing: border-box;" width="300"></canvas></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="goal-header blue-ul" style="border-bottom-color: rgb(43, 108, 176);"><span class="goal-lbl">ئاوارەکان (IDPs) بەپێی پارێزگا</span></div>
+      <div class="table-wrap">
+        <table id="table-geo-idp">
+          <thead><tr><th style="background: rgb(30, 58, 95);">پارێزگا</th><th style="background: rgb(30, 58, 95);">خێزان</th><th style="background: rgb(30, 58, 95);">تاک</th></tr></thead>
+          <tbody id="geo-idp-tbody"><tr data-gov="Duhok"><td>دهۆک</td><td>٥٨,٠٥٦</td><td>٢٨٦,٣١٣</td></tr><tr data-gov="Erbil"><td>هەولێر</td><td>٣٧,٥٢٠</td><td>١٨٧,٤٢٧</td></tr><tr data-gov="Slemani"><td>سلێمانی</td><td>١٩,١١٤</td><td>٩٥,٥٧٠</td></tr><tr class="sum-row" data-gov="all"><td>کۆی گشتی</td><td>١١٤,٦٩٠</td><td>٥٦٩,٣١٠</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:16px;">
+      <div class="goal-header gold-ul" style="border-bottom-color: rgb(234, 179, 8);"><span class="goal-lbl">پەنابەران بەپێی پارێزگا</span></div>
+      <div class="table-wrap">
+        <table id="table-geo-ref">
+          <thead><tr><th style="background: rgb(30, 58, 95);">پارێزگا</th><th style="background: rgb(30, 58, 95);">خێزان</th><th style="background: rgb(30, 58, 95);">تاک</th></tr></thead>
+          <tbody id="geo-ref-tbody"><tr data-gov="Duhok"><td>دهۆک</td><td>١٨,١١٥</td><td>٨٥,٧٥١</td></tr><tr data-gov="Erbil"><td>هەولێر</td><td>٢٨,١٦٨</td><td>١٣٦,٤٦٧</td></tr><tr data-gov="Slemani"><td>سلێمانی</td><td>٧,١٨٨</td><td>٣٤,٤٩٧</td></tr><tr class="sum-row" data-gov="all"><td>کۆی گشتی پەنابەرانی ناو خشتە</td><td>٥٣,٤٧١</td><td>٢٥٦,٧١٥</td></tr></tbody>
+        </table>
+      </div>
+      <div class="foot-note" id="geo-ref-note">* کۆی گشتی پەنابەران بە هەموو نەتەوەکانەوە: <strong>٢٧٣,٩٩٠ تاک (٧٨,٧٤٣ خێزان)</strong>.</div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 3: CAMPS ==================== -->
+  <div id="camps" class="page" style="background-color: rgb(244, 248, 253);">
+    <div class="hero-top-grid" style="grid-template-columns:1fr 1fr;">
+      <div class="hero-box-idp" style="background-color: rgb(234, 242, 250); border-color: rgb(43, 108, 176);">
+        <span class="hero-label" style="color: rgb(30, 58, 95);">کەمپی IDP (<span id="c-idp-cnt">١٨</span>)</span>
+        <span class="hero-num" id="c-idp-ind" style="color: rgb(30, 58, 95);">٩٧,٤٣٠</span>
+      </div>
+      <div class="hero-box-ref" style="background-color: rgb(234, 242, 250); border-color: rgb(43, 108, 176);">
+        <span class="hero-label" style="color: rgb(30, 58, 95);">کەمپی پەنابەر (<span id="c-ref-cnt">٩</span>)</span>
+        <span class="hero-num" id="c-ref-ind" style="color: rgb(30, 58, 95);">٩١,٠٠٢</span>
+      </div>
+    </div>
+
+    <div class="main-two-col">
+      <div class="panel">
+        <div class="goal-header blue-ul" style="border-bottom-color: rgb(43, 108, 176);"><span class="goal-lbl">گەورەترین کەمپەکانی هەرێم</span></div>
+        <div class="rank-list" id="camps-top10-bars"><div class="rank-row"><div class="rank-name" title="دۆمیز ١">دۆمیز ١</div><div class="rank-track"><div class="rank-fill-gold" style="width: 100%; background: rgb(217, 119, 6);">٢٨,٧٤٨ (28.7K)</div></div></div><div class="rank-row"><div class="rank-name" title="کەبەرتۆ">کەبەرتۆ</div><div class="rank-track"><div class="rank-fill-gold" style="width: 59%; background: rgb(217, 119, 6);">١٦,٨٩٠ (16.9K)</div></div></div><div class="rank-row"><div class="rank-name" title="چەم مەشکۆ">چەم مەشکۆ</div><div class="rank-track"><div class="rank-fill-gold" style="width: 53%; background: rgb(217, 119, 6);">١٥,١٦٣ (15.2K)</div></div></div><div class="rank-row"><div class="rank-name" title="دارەشەکران">دارەشەکران</div><div class="rank-track"><div class="rank-fill-gold" style="width: 41%; background: rgb(217, 119, 6);">١١,٧٧٢ (11.8K)</div></div></div><div class="rank-row"><div class="rank-name" title="گەویلان">گەویلان</div><div class="rank-track"><div class="rank-fill-gold" style="width: 39%; background: rgb(217, 119, 6);">١١,٢٥٥ (11.3K)</div></div></div><div class="rank-row"><div class="rank-name" title="دۆمیز ٢">دۆمیز ٢</div><div class="rank-track"><div class="rank-fill-gold" style="width: 37%; background: rgb(217, 119, 6);">١٠,٥٩٣ (10.6K)</div></div></div><div class="rank-row"><div class="rank-name" title="خانکی">خانکی</div><div class="rank-track"><div class="rank-fill-gold" style="width: 36%; background: rgb(217, 119, 6);">١٠,٣٠٥ (10.3K)</div></div></div><div class="rank-row"><div class="rank-name" title="عەربەت / باریکە">عەربەت / باریکە</div><div class="rank-track"><div class="rank-fill-gold" style="width: 33%; background: rgb(217, 119, 6);">٩,٥٥١ (9.6K)</div></div></div></div>
+      </div>
+      <div class="panel">
+        <div class="goal-header gold-ul" style="border-bottom-color: rgb(217, 119, 6);"><span class="goal-lbl">دانیشتووانی ناو کەمپ بەپێی پارێزگا</span></div>
+        <div class="chart-wrap tall"><canvas id="chartCampsInOut" style="box-sizing: border-box;" width="300"></canvas></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="goal-header blue-ul" style="border-bottom-color: rgb(43, 108, 176);"><span class="goal-lbl">ژمارەی کەمپەکان بەپێی پارێزگا</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="background: rgb(30, 58, 95);">جۆری کەمپ</th><th style="background: rgb(30, 58, 95);">هەولێر</th><th style="background: rgb(30, 58, 95);">سلێمانی</th><th style="background: rgb(30, 58, 95);">دهۆک</th><th style="background: rgb(30, 58, 95);">کۆی گشتی</th></tr></thead>
+          <tbody id="camps-count-tbody"><tr><td>کەمپی IDP</td><td>٥</td><td>٠</td><td>١٣</td><td>١٨</td></tr><tr><td>کەمپی پەنابەر</td><td>٤</td><td>١</td><td>٤</td><td>٩</td></tr><tr class="sum-row"><td>کۆی گشتی</td><td>٩</td><td>١</td><td>١٧</td><td>٢٧</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:16px;">
+      <div class="goal-header gold-ul" style="border-bottom-color: rgb(217, 119, 6);"><span class="goal-lbl" id="camps-list-heading">لیستی تەواوی هەر ٢٧ کەمپەکە</span></div>
+      <div class="slicer-row" style="box-shadow:none; background:var(--row-alt);">
+        <div class="slicer-btns" id="campTypeFilterGroup">
+          <strong style="font-size:12px;">جۆر:</strong>
+          <button class="s-btn active" type="button" data-ctype="all">هەمووی</button>
+          <button class="s-btn" type="button" data-ctype="IDP">ئاوارەکان (IDP)</button>
+          <button class="s-btn" type="button" data-ctype="Refugee">پەنابەران</button>
+        </div>
+        <div class="slicer-btns" id="campGovFilterGroup">
+          <strong style="font-size:12px;">پارێزگا:</strong>
+          <button class="s-btn active" type="button" data-cgov="all">هەمووی</button>
+          <button class="s-btn" type="button" data-cgov="Duhok">دهۆک</button>
+          <button class="s-btn" type="button" data-cgov="Erbil">هەولێر</button>
+          <button class="s-btn" type="button" data-cgov="Slemani">سلێمانی</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="background: rgb(30, 58, 95);">#</th><th style="background: rgb(30, 58, 95);">جۆر</th><th style="background: rgb(30, 58, 95);">پارێزگا</th><th style="background: rgb(30, 58, 95);">قەزا</th><th style="background: rgb(30, 58, 95);">ناوی کەمپ</th><th style="background: rgb(30, 58, 95);">خێزان</th><th style="background: rgb(30, 58, 95);">تاک</th></tr></thead>
+          <tbody id="all-camps-tbody"><tr><td>١</td><td><span class="tag-idp">ئاوارە (IDP)</span></td><td>دهۆک</td><td>زاخۆ</td><td><strong>بەرسێڤ</strong></td><td>١,٣٩٦</td><td>٦,٧١٣</td></tr><tr><td>٢</td><td><span class="tag-idp">ئاوارە (IDP)</span></td><td>دهۆک</td><td>زاخۆ</td><td><strong>دارکەر</strong></td><td>٢٧٥</td><td>١,٣٦٨</td></tr><tr><td>٣</td><td><span class="tag-idp">ئاوارە (IDP)</span></td><td>دهۆک</td><td>زاخۆ</td><td><strong>چەم مەشکۆ</strong></td><td>٣,٢٩١</td><td>١٥,١٦٣</td></tr><tr><td>٤</td><td><span class="tag-idp">ئاوارە (IDP)</span></td><td>دهۆک</td><td>سێمێل</td><td><strong>کەبەرتۆ</strong></td><td>٣,٥٣٥</td><td>١٦,٨٩٠</td></tr><tr><td>٥</td><td><span class="tag-idp">ئاوارە (IDP)</span></td><td>دهۆک</td><td>سێمێل</td><td><strong>باجێد کەندەل ١+٢</strong></td><td>١,٣٦٧</td><td>٦,٧٢٨</td></tr><tr><td>٦</td><td><span class="tag-idp">ئاوارە (IDP)</span></td><td>دهۆک</td><td>سێمێل</td><td><strong>خانکی</strong></td><td>٢,٠٨٣</td><td>١٠,٣٠٥</td></tr><tr><td>٧</td><td><span class="tag-idp">ئاوارە (IDP)</span></td><td>دهۆک</td><td>سێمێل</td><td><strong>ڕەوانگا (قەدیال)</strong></td><td>١,٤٠٨</td><td>٦,٨٨٧</td></tr><tr><td>٨</td><td><span class="tag-idp">ئاوارە (IDP)</span></td><td>دهۆک</td><td>سێمێل</td><td><strong>شاریە</strong></td><td>١,٩١١</td><td>٩,٣٢٤</td></tr><tr><td>٩</td><td><span class="tag-idp">ئاوارە (IDP)</span></td><td>دهۆک</td><td>ئاکرێ</td><td><strong>ماملیان</strong></td><td>١٥١</td><td>٧٤١</td></tr><tr><td>١٠</td><td><span class="tag-idp">ئاوارە (IDP)</span></td><td>دهۆک</td><td>ئامێدی</td><td><strong>داودیە</strong></td><td>١٤٣</td><td>٦٦٧</td></tr><tr><td>١١</td><td><span class="tag-idp">ئاوارە (IDP)</span></td><td>دهۆک</td><td>شێخان</td><td><strong>ئیسیان</strong></td><td>١,٨١٥</td><td>٨,٢٩٨</td></tr><tr><td>١٢</td><td><span class="tag-idp">ئاوارە (IDP)</span></td><td>دهۆک</td><td>شێخان</td><td><strong>مام ڕەشان</strong></td><td>٨٨٨</td><td>٤,٣٣٣</td></tr><tr><td>١٣</td><td><span class="tag-idp">ئاوارە (IDP)</span></td><td>دهۆک</td><td>شێخان</td><td><strong>شێخان</strong></td><td>٥٠٥</td><td>٢,٤٥٦</td></tr><tr><td>١٤</td><td><span class="tag-idp">ئاوارە (IDP)</span></td><td>هەولێر</td><td>هەولێر</td><td><strong>حەسەنشام (U3)</strong></td><td>٤٦٦</td><td>٢,١٧٧</td></tr><tr><td>١٥</td><td><span class="tag-idp">ئاوارە (IDP)</span></td><td>هەولێر</td><td>هەولێر</td><td><strong>حەسەنشام (U2)</strong></td><td>٧٦</td><td>٣٧٦</td></tr><tr><td>١٦</td><td><span class="tag-idp">ئاوارە (IDP)</span></td><td>هەولێر</td><td>هەولێر</td><td><strong>خازر (M1)</strong></td><td>١٣٠</td><td>٦٣٥</td></tr><tr><td>١٧</td><td><span class="tag-idp">ئاوارە (IDP)</span></td><td>هەولێر</td><td>مەخموور / دیبەگە</td><td><strong>دیبەگە ١</strong></td><td>٧٠٥</td><td>٣,٥٧٣</td></tr><tr><td>١٨</td><td><span class="tag-idp">ئاوارە (IDP)</span></td><td>هەولێر</td><td>هەولێر</td><td><strong>بەحرەکا</strong></td><td>١٦٩</td><td>٧٩٦</td></tr><tr><td>١٩</td><td><span class="tag-ref">پەنابەر</span></td><td>هەولێر</td><td>هەولێر</td><td><strong>قوشتەپە</strong></td><td>١,٩٠٥</td><td>٨,٤٢٠</td></tr><tr><td>٢٠</td><td><span class="tag-ref">پەنابەر</span></td><td>هەولێر</td><td>خەبات</td><td><strong>کاورگۆسک</strong></td><td>١,٨٤٧</td><td>٨,٠٤٦</td></tr><tr><td>٢١</td><td><span class="tag-ref">پەنابەر</span></td><td>هەولێر</td><td>هەولێر</td><td><strong>دارەشەکران</strong></td><td>٢,٥٥٢</td><td>١١,٧٧٢</td></tr><tr><td>٢٢</td><td><span class="tag-ref">پەنابەر</span></td><td>هەولێر</td><td>هەولێر</td><td><strong>بەسمە</strong></td><td>٣٨١</td><td>١,٧٠٧</td></tr><tr><td>٢٣</td><td><span class="tag-ref">پەنابەر</span></td><td>سلێمانی</td><td>عەربەت</td><td><strong>عەربەت / باریکە</strong></td><td>٢,١٩٩</td><td>٩,٥٥١</td></tr><tr><td>٢٤</td><td><span class="tag-ref">پەنابەر</span></td><td>دهۆک</td><td>ئاکرێ</td><td><strong>ئاکرێ</strong></td><td>٢١٣</td><td>٩١٠</td></tr><tr><td>٢٥</td><td><span class="tag-ref">پەنابەر</span></td><td>دهۆک</td><td>دهۆک</td><td><strong>دۆمیز ٢</strong></td><td>٢,٣١١</td><td>١٠,٥٩٣</td></tr><tr><td>٢٦</td><td><span class="tag-ref">پەنابەر</span></td><td>دهۆک</td><td>دهۆک</td><td><strong>دۆمیز ١</strong></td><td>٦,٢٦٢</td><td>٢٨,٧٤٨</td></tr><tr><td>٢٧</td><td><span class="tag-ref">پەنابەر</span></td><td>دهۆک</td><td>بەردەڕەش</td><td><strong>گەویلان</strong></td><td>٢,٤٨٠</td><td>١١,٢٥٥</td></tr><tr class="sum-row"><td colspan="5">کۆی گشتی (٢٧ کەمپ)</td><td>٤٠,٤٦٤</td><td>١٨٨,٤٣٢</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 4: FUNDING ==================== -->
+  <div id="funding" class="page" style="background-color: rgb(244, 248, 253);">
+    <div class="hero-top-grid" style="grid-template-columns:1fr 1fr;">
+      <div class="hero-box-idp" style="background-color: rgb(234, 242, 250); border-color: rgb(43, 108, 176);">
+        <span class="hero-label" style="color: rgb(30, 58, 95);">تێچووی ڕۆژانە</span>
+        <span class="hero-num" id="fund-daily" style="color: rgb(30, 58, 95);">$ ٢,٣٦١,٢٤٠</span>
+      </div>
+      <div class="hero-box-ref" style="background-color: rgb(234, 242, 250); border-color: rgb(43, 108, 176);">
+        <span class="hero-label" style="color: rgb(30, 58, 95);">پێویستی ساڵانە</span>
+        <span class="hero-num" id="fund-yearly" style="color: rgb(30, 58, 95);">$ ٨٥٠,٠٤٦,٤٠٠</span>
+      </div>
+    </div>
+
+    <div class="bottom-kpi-strip" style="margin-bottom:16px;">
+      <div class="bottom-kpi ul-blue">
+        <div class="bk-title">تێچووی ڕۆژانە</div>
+        <div class="bk-main-row"><span class="bk-val" id="bk-f-daily">$ ٢,٣٦١,٢٤٠</span></div>
+      </div>
+      <div class="bottom-kpi ul-gold">
+        <div class="bk-title">تێچووی مانگانە</div>
+        <div class="bk-main-row"><span class="bk-val" id="bk-f-monthly">$ ٧٠,٨٨٧,٢٠٠</span></div>
+      </div>
+      <div class="bottom-kpi ul-blue">
+        <div class="bk-title">تێچووی ساڵانە</div>
+        <div class="bk-main-row"><span class="bk-val" id="bk-f-yearly">$ ٨٥٠,٠٤٦,٤٠٠</span></div>
+      </div>
+      <div class="bottom-kpi ul-gold">
+        <div class="bk-title">خزمەتگوزاری بنەڕەتی</div>
+        <div class="bk-main-row"><span class="bk-val">KRG / JCC</span></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="goal-header gold-ul" style="border-bottom-color: rgb(234, 179, 8);"><span class="goal-lbl">بەراوردی تێچووەکان</span></div>
+      <div class="chart-wrap tall"><canvas id="chartFunding" style="box-sizing: border-box;" width="300"></canvas></div>
+    </div>
+
+    <div class="panel" style="margin-top:16px;">
+      <div class="goal-header blue-ul" style="border-bottom-color: rgb(43, 108, 176);"><span class="goal-lbl">کورتەی تێچوو</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="background: rgb(30, 58, 95);">ماوە</th><th style="background: rgb(30, 58, 95);">بڕ (دۆلاری ئەمریکی)</th></tr></thead>
+          <tbody id="funding-tbody"><tr><td>ڕۆژانە</td><td>$ ٢,٣٦١,٢٤٠</td></tr><tr><td>مانگانە</td><td>$ ٧٠,٨٨٧,٢٠٠</td></tr><tr class="sum-row"><td>ساڵانە</td><td>$ ٨٥٠,٠٤٦,٤٠٠</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot-note" id="disp-footer">سەرچاوە: وەزارەتی ناوخۆی هەرێمی کوردستان · ناوەندی هاوبەشی هەماهەنگی قەیرانەکان · تەمموزی ٢٠٢٦</div>
+</div>
+
+<!-- EDITOR MODAL -->
+<div class="modal-mask" id="editModal">
+  <div class="modal-win">
+    <div class="modal-hdr">
+      <h2>✏️ دەستکاریکردنی داتاکان و ئامارەکان</h2>
+      <button class="modal-close" id="closeEditorBtn" type="button">×</button>
+    </div>
+    <div class="m-nav" id="modalTabsBar">
+      <button class="m-nav-btn active" type="button" data-pane="m-general">١. گشتی و سەردێڕ</button>
+      <button class="m-nav-btn" type="button" data-pane="m-geo">٢. پارێزگاکان</button>
+      <button class="m-nav-btn" type="button" data-pane="m-camps">٣. کەمپەکان</button>
+      <button class="m-nav-btn" type="button" data-pane="m-fund">٤. تێچوو و بودجە</button>
+      <button class="m-nav-btn" type="button" data-pane="m-nat">٥. نەتەوەی پەنابەران</button>
+    </div>
+    <div class="m-body">
+      <div id="m-general" class="m-panel active">
+        <div class="ed-sec-box">
+          <div class="ed-sec-title">زانیارییە سەرەکییەکانی سەردێڕ و سەرچاوە</div>
+          <div class="f-grid">
+            <div class="f-box"><label>ناونیشانی سەرەکی</label><input type="text" id="in-title"></div>
+            <div class="f-box"><label>ژێرناونیشان</label><input type="text" id="in-subtitle"></div>
+            <div class="f-box"><label>ماوە / مانگ</label><input type="text" id="in-period"></div>
+            <div class="f-box"><label>سەرچاوە (Footer)</label><input type="text" id="in-footer"></div>
+          </div>
+        </div>
+        <div class="ed-sec-box">
+          <div class="ed-sec-title">ئامارە گشتییەکانی ئاوارە و پەنابەران</div>
+          <div class="f-grid">
+            <div class="f-box"><label>کۆی ئاوارەکان (تاک)</label><input type="number" id="in-idp-ind"></div>
+            <div class="f-box"><label>کۆی ئاوارەکان (خێزان)</label><input type="number" id="in-idp-fam"></div>
+            <div class="f-box"><label>کۆی پەنابەران (تاک)</label><input type="number" id="in-ref-ind"></div>
+            <div class="f-box"><label>کۆی پەنابەران (خێزان)</label><input type="number" id="in-ref-fam"></div>
+            <div class="f-box"><label>کۆی گشتی (تاک)</label><input type="number" id="in-tot-ind"></div>
+            <div class="f-box"><label>کۆی گشتی (خێزان)</label><input type="number" id="in-tot-fam"></div>
+          </div>
+        </div>
+        <div class="ed-sec-box" style="margin-bottom:0;">
+          <div class="ed-sec-title">جوڵەی مانگانە (نوێ و گەڕاوە)</div>
+          <div class="f-grid">
+            <div class="f-box"><label>ئاوارەی نوێ</label><input type="number" id="in-new-idp"></div>
+            <div class="f-box"><label>ئاوارەی گەڕاوە</label><input type="number" id="in-ret-idp"></div>
+            <div class="f-box"><label>پەنابەری نوێ</label><input type="number" id="in-new-ref"></div>
+            <div class="f-box"><label>پەنابەری گەڕاوە</label><input type="number" id="in-ret-ref"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="m-geo" class="m-panel">
+        <div class="ed-sec-box" style="margin-bottom:0;">
+          <div class="ed-sec-title">دابەشکردنی دانیشتووان بەپێی پارێزگاکان</div>
+          <div class="table-wrap">
+            <table class="tbl-ed">
+              <thead>
+                <tr><th>پارێزگا</th><th>کۆی گشتی تاک</th><th>ڕێژەی ٪</th><th>IDP خێزان</th><th>IDP تاک</th><th>پەنابەر خێزان</th><th>پەنابەر تاک</th></tr>
+              </thead>
+              <tbody id="edit-geo-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="m-camps" class="m-panel">
+        <div class="ed-sec-box" style="margin-bottom:0;">
+          <div class="ed-sec-title">لیست و ژمارەی دانیشتووانی کەمپەکان</div>
+          <div class="table-wrap">
+            <table class="tbl-ed">
+              <thead>
+                <tr><th>جۆر</th><th>پارێزگا</th><th>قەزا</th><th>ناوی کەمپ</th><th>خێزان</th><th>تاک</th><th>سڕینەوە</th></tr>
+              </thead>
+              <tbody id="edit-camps-tbody"></tbody>
+            </table>
+          </div>
+          <button class="btn-add" id="addCampRowBtn" type="button">+ زیادکردنی کەمپی نوێ</button>
+        </div>
+      </div>
+
+      <div id="m-fund" class="m-panel">
+        <div class="ed-sec-box" style="margin-bottom:0;">
+          <div class="ed-sec-title">تێچوو و پێویستی بودجە (بە دۆلاری ئەمریکی)</div>
+          <div class="f-grid">
+            <div class="f-box"><label>تێچووی ڕۆژانە ($)</label><input type="number" id="in-fund-daily"></div>
+            <div class="f-box"><label>تێچووی مانگانە ($)</label><input type="number" id="in-fund-monthly"></div>
+            <div class="f-box"><label>تێچووی ساڵانە ($)</label><input type="number" id="in-fund-yearly"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="m-nat" class="m-panel">
+        <div class="ed-sec-box" style="margin-bottom:0;">
+          <div class="ed-sec-title">دابەشکردنی پەنابەران بەپێی نەتەوە</div>
+          <div class="table-wrap">
+            <table class="tbl-ed">
+              <thead><tr><th>نەتەوە</th><th>ژمارەی تاک</th></tr></thead>
+              <tbody id="edit-nat-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="m-ftr">
+      <button class="btn-navy-solid" id="resetDataBtn" type="button">گەڕاندنەوە بۆ داتای و ڕەنگی سەرەتا</button>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn-gold" id="applyEditsBtn" type="button" style="padding:8px 18px; font-size:13px;">✅ پاشەکەوتکردن و نوێکردنەوە</button>
+        <button class="btn-add" id="downloadHtmlBtn" type="button" style="margin-top:0;">💾 دابەزاندنی فایلە نوێیەکە (HTML)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-msg" id="toastMsg" style="display: none;"></div>
+
+<script id="dashboard-data-script">
+const DEFAULT_DATA = {
+  "title": "داشبۆردی دۆخی مرۆیی",
+  "subtitle": "وەزارەتی ناوخۆی هەرێمی کوردستان · ناوەندی هاوبەشی هەماهەنگی قەیرانەکان (JCC)",
+  "period": "تەمموزی ٢٠٢٦ | July 2026",
+  "footer": "سەرچاوە: وەزارەتی ناوخۆی هەرێمی کوردستان · ناوەندی هاوبەشی هەماهەنگی قەیرانەکان · تەمموزی ٢٠٢٦",
+  "summary": {
+    "idpInd": 569310,
+    "idpFam": 114690,
+    "refInd": 273990,
+    "refFam": 78743,
+    "totInd": 843300,
+    "totFam": 193163,
+    "newIdp": 5,
+    "retIdp": 53,
+    "newRef": 868,
+    "retRef": 384
+  },
+  "nationalities": [
+    {
+      "name": "سوری",
+      "count": 256715
+    },
+    {
+      "name": "ئێرانی",
+      "count": 8506
+    },
+    {
+      "name": "تورکی",
+      "count": 6726
+    },
+    {
+      "name": "فەلەستینی",
+      "count": 894
+    },
+    {
+      "name": "ئەوانی تر",
+      "count": 1149
+    }
+  ],
+  "governorates": [
+    {
+      "key": "Duhok",
+      "name": "دهۆک",
+      "totalInd": 377416,
+      "share": 44,
+      "idpFam": 58056,
+      "idpInd": 286313,
+      "refFam": 18115,
+      "refInd": 85751,
+      "refOutInd": 34065
+    },
+    {
+      "key": "Erbil",
+      "name": "هەولێر",
+      "totalInd": 331755,
+      "share": 40,
+      "idpFam": 37520,
+      "idpInd": 187427,
+      "refFam": 28168,
+      "refInd": 136467,
+      "refOutInd": 107422
+    },
+    {
+      "key": "Slemani",
+      "name": "سلێمانی",
+      "totalInd": 134129,
+      "share": 16,
+      "idpFam": 19114,
+      "idpInd": 95570,
+      "refFam": 7188,
+      "refInd": 34497,
+      "refOutInd": 24946
+    }
+  ],
+  "camps": [
+    {
+      "type": "IDP",
+      "gov": "Duhok",
+      "district": "زاخۆ",
+      "name": "بەرسێڤ",
+      "families": 1396,
+      "individuals": 6713
+    },
+    {
+      "type": "IDP",
+      "gov": "Duhok",
+      "district": "زاخۆ",
+      "name": "دارکەر",
+      "families": 275,
+      "individuals": 1368
+    },
+    {
+      "type": "IDP",
+      "gov": "Duhok",
+      "district": "زاخۆ",
+      "name": "چەم مەشکۆ",
+      "families": 3291,
+      "individuals": 15163
+    },
+    {
+      "type": "IDP",
+      "gov": "Duhok",
+      "district": "سێمێل",
+      "name": "کەبەرتۆ",
+      "families": 3535,
+      "individuals": 16890
+    },
+    {
+      "type": "IDP",
+      "gov": "Duhok",
+      "district": "سێمێل",
+      "name": "باجێد کەندەل ١+٢",
+      "families": 1367,
+      "individuals": 6728
+    },
+    {
+      "type": "IDP",
+      "gov": "Duhok",
+      "district": "سێمێل",
+      "name": "خانکی",
+      "families": 2083,
+      "individuals": 10305
+    },
+    {
+      "type": "IDP",
+      "gov": "Duhok",
+      "district": "سێمێل",
+      "name": "ڕەوانگا (قەدیال)",
+      "families": 1408,
+      "individuals": 6887
+    },
+    {
+      "type": "IDP",
+      "gov": "Duhok",
+      "district": "سێمێل",
+      "name": "شاریە",
+      "families": 1911,
+      "individuals": 9324
+    },
+    {
+      "type": "IDP",
+      "gov": "Duhok",
+      "district": "ئاکرێ",
+      "name": "ماملیان",
+      "families": 151,
+      "individuals": 741
+    },
+    {
+      "type": "IDP",
+      "gov": "Duhok",
+      "district": "ئامێدی",
+      "name": "داودیە",
+      "families": 143,
+      "individuals": 667
+    },
+    {
+      "type": "IDP",
+      "gov": "Duhok",
+      "district": "شێخان",
+      "name": "ئیسیان",
+      "families": 1815,
+      "individuals": 8298
+    },
+    {
+      "type": "IDP",
+      "gov": "Duhok",
+      "district": "شێخان",
+      "name": "مام ڕەشان",
+      "families": 888,
+      "individuals": 4333
+    },
+    {
+      "type": "IDP",
+      "gov": "Duhok",
+      "district": "شێخان",
+      "name": "شێخان",
+      "families": 505,
+      "individuals": 2456
+    },
+    {
+      "type": "IDP",
+      "gov": "Erbil",
+      "district": "هەولێر",
+      "name": "حەسەنشام (U3)",
+      "families": 466,
+      "individuals": 2177
+    },
+    {
+      "type": "IDP",
+      "gov": "Erbil",
+      "district": "هەولێر",
+      "name": "حەسەنشام (U2)",
+      "families": 76,
+      "individuals": 376
+    },
+    {
+      "type": "IDP",
+      "gov": "Erbil",
+      "district": "هەولێر",
+      "name": "خازر (M1)",
+      "families": 130,
+      "individuals": 635
+    },
+    {
+      "type": "IDP",
+      "gov": "Erbil",
+      "district": "مەخموور / دیبەگە",
+      "name": "دیبەگە ١",
+      "families": 705,
+      "individuals": 3573
+    },
+    {
+      "type": "IDP",
+      "gov": "Erbil",
+      "district": "هەولێر",
+      "name": "بەحرەکا",
+      "families": 169,
+      "individuals": 796
+    },
+    {
+      "type": "Refugee",
+      "gov": "Erbil",
+      "district": "هەولێر",
+      "name": "قوشتەپە",
+      "families": 1905,
+      "individuals": 8420
+    },
+    {
+      "type": "Refugee",
+      "gov": "Erbil",
+      "district": "خەبات",
+      "name": "کاورگۆسک",
+      "families": 1847,
+      "individuals": 8046
+    },
+    {
+      "type": "Refugee",
+      "gov": "Erbil",
+      "district": "هەولێر",
+      "name": "دارەشەکران",
+      "families": 2552,
+      "individuals": 11772
+    },
+    {
+      "type": "Refugee",
+      "gov": "Erbil",
+      "district": "هەولێر",
+      "name": "بەسمە",
+      "families": 381,
+      "individuals": 1707
+    },
+    {
+      "type": "Refugee",
+      "gov": "Slemani",
+      "district": "عەربەت",
+      "name": "عەربەت / باریکە",
+      "families": 2199,
+      "individuals": 9551
+    },
+    {
+      "type": "Refugee",
+      "gov": "Duhok",
+      "district": "ئاکرێ",
+      "name": "ئاکرێ",
+      "families": 213,
+      "individuals": 910
+    },
+    {
+      "type": "Refugee",
+      "gov": "Duhok",
+      "district": "دهۆک",
+      "name": "دۆمیز ٢",
+      "families": 2311,
+      "individuals": 10593
+    },
+    {
+      "type": "Refugee",
+      "gov": "Duhok",
+      "district": "دهۆک",
+      "name": "دۆمیز ١",
+      "families": 6262,
+      "individuals": 28748
+    },
+    {
+      "type": "Refugee",
+      "gov": "Duhok",
+      "district": "بەردەڕەش",
+      "name": "گەویلان",
+      "families": 2480,
+      "individuals": 11255
+    }
+  ],
+  "funding": {
+    "daily": 2361240,
+    "monthly": 70887200,
+    "yearly": 850046400
+  }
+};
+const DEFAULT_HERO_COLORS = {
+  "bg": "#EAF2FA",
+  "border": "#2B6CB0",
+  "text": "#1E3A5F",
+  "sheetStart": "#EAF2FA",
+  "sheetEnd": "#FCF8EE"
+};
+const DEFAULT_TAB_COLORS = {
+  "overview": {
+    "bg": "#F4F8FD",
+    "th": "#1E3A5F",
+    "c1": "#2B6CB0",
+    "c2": "#D97706",
+    "pie1": "#2B6CB0",
+    "pie2": "#D97706"
+  },
+  "geo": {
+    "bg": "#F4F8FD",
+    "th": "#1E3A5F",
+    "c1": "#2B6CB0",
+    "c2": "#EAB308"
+  },
+  "camps": {
+    "bg": "#F4F8FD",
+    "th": "#1E3A5F",
+    "c1": "#2B6CB0",
+    "c2": "#D97706"
+  },
+  "funding": {
+    "bg": "#F4F8FD",
+    "th": "#1E3A5F",
+    "c1": "#2B6CB0",
+    "c2": "#EAB308"
+  }
+};
+</script>
+
+<script>
+(function() {
+  let APP_DATA = JSON.parse(JSON.stringify(DEFAULT_DATA));
+  let HERO_COLORS = JSON.parse(JSON.stringify(DEFAULT_HERO_COLORS));
+  let TAB_COLORS = JSON.parse(JSON.stringify(DEFAULT_TAB_COLORS));
+
+  try {
+    const saved = localStorage.getItem('KRI_DASHBOARD_NEW_MODEL_V2');
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (parsed && parsed.summary && Array.isArray(parsed.camps)) APP_DATA = parsed;
+    }
+    const savedHeroColors = localStorage.getItem('KRI_DASHBOARD_HERO_COLORS_V2');
+    if (savedHeroColors) {
+      const parsedHC = JSON.parse(savedHeroColors);
+      if (parsedHC && parsedHC.bg) HERO_COLORS = Object.assign(HERO_COLORS, parsedHC);
+    }
+    const savedTabColors = localStorage.getItem('KRI_DASHBOARD_TAB_COLORS_V2');
+    if (savedTabColors) {
+      const parsedTC = JSON.parse(savedTabColors);
+      if (parsedTC && parsedTC.overview) {
+        Object.keys(DEFAULT_TAB_COLORS).forEach(k => {
+          TAB_COLORS[k] = Object.assign({}, DEFAULT_TAB_COLORS[k], parsedTC[k] || {});
+        });
+      }
+    }
+  } catch (e) {}
+
+  function showToast(msg) {
+    const t = document.getElementById('toastMsg');
+    if (!t) return;
+    t.textContent = msg;
+    t.style.display = 'block';
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => { t.style.display = 'none'; }, 2800);
+  }
+
+  function applyHeroColors(persist) {
+    document.querySelectorAll('.hero-box-idp, .hero-box-ref, .hero-box-total').forEach(box => {
+      box.style.backgroundColor = HERO_COLORS.bg;
+      box.style.borderColor = HERO_COLORS.border;
+      box.querySelectorAll('.hero-label, .hero-num').forEach(el => {
+        el.style.color = HERO_COLORS.text;
+      });
+    });
+
+    const startCol = HERO_COLORS.sheetStart || '#EAF2FA';
+    const endCol = HERO_COLORS.sheetEnd || '#FCF8EE';
+    const grad = 'linear-gradient(135deg, ' + startCol + ' 0%, #F4F7FB 50%, ' + endCol + ' 100%)';
+    document.body.style.background = grad + ' fixed';
+    const sheetEl = document.querySelector('.sheet');
+    if (sheetEl) sheetEl.style.background = grad;
+
+    const inBg = document.getElementById('hero-box-bg');
+    const inBorder = document.getElementById('hero-box-border');
+    const inText = document.getElementById('hero-box-text');
+    const inSStart = document.getElementById('sheet-bg-start');
+    const inSEnd = document.getElementById('sheet-bg-end');
+    if (inBg) inBg.value = HERO_COLORS.bg;
+    if (inBorder) inBorder.value = HERO_COLORS.border;
+    if (inText) inText.value = HERO_COLORS.text;
+    if (inSStart) inSStart.value = startCol;
+    if (inSEnd) inSEnd.value = endCol;
+
+    if (persist) {
+      try { localStorage.setItem('KRI_DASHBOARD_HERO_COLORS_V2', JSON.stringify(HERO_COLORS)); } catch (e) {}
+    }
+  }
+
+  function applyTabColors(persist, updateCharts) {
+    ['overview', 'geo', 'camps', 'funding'].forEach(tabKey => {
+      const tc = TAB_COLORS[tabKey] || DEFAULT_TAB_COLORS[tabKey];
+      const pageEl = document.getElementById(tabKey);
+      if (pageEl) {
+        pageEl.style.backgroundColor = tc.bg;
+        pageEl.querySelectorAll('th').forEach(th => {
+          th.style.background = tc.th;
+        });
+        pageEl.querySelectorAll('.goal-header.blue-ul').forEach(gh => {
+          gh.style.borderBottomColor = tc.c1;
+        });
+        pageEl.querySelectorAll('.goal-header.gold-ul').forEach(gh => {
+          gh.style.borderBottomColor = tc.c2;
+        });
+        pageEl.querySelectorAll('.rank-fill-blue').forEach(rf => {
+          rf.style.background = tc.c1;
+        });
+        pageEl.querySelectorAll('.rank-fill-gold').forEach(rf => {
+          rf.style.background = tc.c2;
+        });
+      }
+      const inBg = document.getElementById('tc-' + tabKey + '-bg');
+      const inTh = document.getElementById('tc-' + tabKey + '-th');
+      const inC1 = document.getElementById('tc-' + tabKey + '-c1');
+      const inC2 = document.getElementById('tc-' + tabKey + '-c2');
+      if (inBg) inBg.value = tc.bg;
+      if (inTh) inTh.value = tc.th;
+      if (inC1) inC1.value = tc.c1;
+      if (inC2) inC2.value = tc.c2;
+      if (tabKey === 'overview') {
+        const inPie1 = document.getElementById('tc-overview-pie1');
+        const inPie2 = document.getElementById('tc-overview-pie2');
+        if (inPie1) inPie1.value = tc.pie1 || tc.c1 || '#2B6CB0';
+        if (inPie2) inPie2.value = tc.pie2 || tc.c2 || '#D97706';
+      }
+    });
+
+    if (persist) {
+      try { localStorage.setItem('KRI_DASHBOARD_TAB_COLORS_V2', JSON.stringify(TAB_COLORS)); } catch (e) {}
+    }
+    if (updateCharts) {
+      renderCharts();
+    }
+  }
+
+  function kuNum(n) {
+    if (n === null || n === undefined || isNaN(Number(n))) return '٠';
+    return Number(n).toLocaleString('en-US').replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+  }
+
+  function fmtCompact(n) {
+    const num = Number(n) || 0;
+    if (num >= 1000000) return (num / 1000000).toFixed(2) + 'M';
+    if (num >= 1000) return (num / 1000).toFixed(1) + 'K';
+    return String(num);
+  }
+
+  function govKuName(key) {
+    if (key === 'Duhok') return 'دهۆک';
+    if (key === 'Erbil') return 'هەولێر';
+    if (key === 'Slemani') return 'سلێمانی';
+    return key;
+  }
+
+  let charts = {};
+  let currentCampType = 'all';
+  let currentCampGov = 'all';
+
+  function showPage(pageId, btn) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.seg-tab').forEach(t => t.classList.remove('active'));
+    const target = document.getElementById(pageId);
+    if (target) target.classList.add('active');
+    if (btn) btn.classList.add('active');
+    renderCharts();
+  }
+
+  function renderTopBars(containerId, items, fillClass) {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    const maxVal = Math.max(1, ...items.map(x => Number(x.value) || 0));
+    el.innerHTML = items.map(x => {
+      const pct = Math.max(14, Math.round(((Number(x.value) || 0) / maxVal) * 100));
+      return '<div class="rank-row">' +
+        '<div class="rank-name" title="' + x.label + '">' + x.label + '</div>' +
+        '<div class="rank-track"><div class="' + fillClass + '" style="width:' + pct + '%">' + kuNum(x.value) + ' (' + fmtCompact(x.value) + ')</div></div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function renderDashboard() {
+    const d = APP_DATA;
+    const s = d.summary;
+
+    document.getElementById('disp-title').textContent = d.title;
+    document.getElementById('disp-subtitle').textContent = d.subtitle;
+    document.getElementById('disp-period').textContent = d.period;
+    document.getElementById('disp-footer').textContent = d.footer;
+
+    document.getElementById('hero-idp-val').textContent = kuNum(s.idpInd);
+    document.getElementById('hero-ref-val').textContent = kuNum(s.refInd);
+    document.getElementById('hero-tot-val').textContent = kuNum(s.totInd);
+
+    document.getElementById('ov-tot-ind').textContent = kuNum(s.totInd);
+    document.getElementById('ov-tot-fam').textContent = kuNum(s.totFam);
+    document.getElementById('ov-ref-center').textContent = kuNum(s.refInd);
+
+    const idpCamps = d.camps.filter(c => c.type === 'IDP');
+    const refCamps = d.camps.filter(c => c.type === 'Refugee');
+    const totCamps = d.camps.length;
+
+    document.getElementById('tab-camps-label').textContent = 'کەمپەکان (' + kuNum(totCamps) + ' کەمپ)';
+    document.getElementById('camps-list-heading').textContent = 'لیستی تەواوی هەر ' + kuNum(totCamps) + ' کەمپەکە';
+
+    const idpPct = s.totInd ? Math.round((s.idpInd / s.totInd) * 100) : 0;
+    const refPct = 100 - idpPct;
+
+    document.getElementById('gauge-idp-pct').textContent = kuNum(idpPct) + '٪';
+    document.getElementById('gauge-ref-pct').textContent = kuNum(refPct) + '٪';
+    document.getElementById('gauge-idp-fam').textContent = kuNum(s.idpFam);
+    document.getElementById('gauge-ref-fam').textContent = kuNum(s.refFam);
+    document.getElementById('gauge-idp-camps').textContent = kuNum(idpCamps.length);
+    document.getElementById('gauge-ref-camps').textContent = kuNum(refCamps.length);
+
+    const topIdp = [...idpCamps].sort((a, b) => b.individuals - a.individuals).slice(0, 5)
+      .map(c => ({ label: c.name, value: c.individuals }));
+    renderTopBars('ov-top-idp-bars', topIdp, 'rank-fill-blue');
+
+    document.getElementById('bk-new-idp').textContent = kuNum(s.newIdp);
+    document.getElementById('bk-ret-idp').textContent = kuNum(s.retIdp);
+    document.getElementById('bk-new-ref').textContent = kuNum(s.newRef);
+    document.getElementById('bk-ret-ref').textContent = kuNum(s.retRef);
+
+    document.getElementById('overview-summary-tbody').innerHTML =
+      '<tr><td>ئاوارەکان (IDPs)</td><td>' + kuNum(s.idpInd) + '</td><td>' + kuNum(s.idpFam) + '</td><td>' + kuNum(idpPct) + '٪</td></tr>' +
+      '<tr><td>پەنابەران</td><td>' + kuNum(s.refInd) + '</td><td>' + kuNum(s.refFam) + '</td><td>' + kuNum(refPct) + '٪</td></tr>' +
+      '<tr class="sum-row"><td>کۆی گشتی</td><td>' + kuNum(s.totInd) + '</td><td>' + kuNum(s.totFam) + '</td><td>١٠٠٪</td></tr>';
+
+    // Geo page
+    const stripCls = ['ul-blue', 'ul-gold', 'ul-blue'];
+    document.getElementById('geo-kpi-strip').innerHTML = d.governorates.map((g, idx) =>
+      '<div class="bottom-kpi ' + stripCls[idx % stripCls.length] + '" id="geo-card-' + g.key + '">' +
+        '<div class="bk-title">' + g.name + ' (' + kuNum(g.share) + '٪)</div>' +
+        '<div class="bk-main-row"><span class="bk-val">' + kuNum(g.totalInd) + '</span><span class="bk-delta">IDP: ' + kuNum(g.idpInd) + ' · پەنابەر: ' + kuNum(g.refInd) + '</span></div>' +
+      '</div>'
+    ).join('');
+
+    let sumIdpF = 0, sumIdpI = 0, sumRefF = 0, sumRefI = 0;
+    let idpRows = '', refRows = '';
+    d.governorates.forEach(g => {
+      sumIdpF += Number(g.idpFam); sumIdpI += Number(g.idpInd);
+      sumRefF += Number(g.refFam); sumRefI += Number(g.refInd);
+      idpRows += '<tr data-gov="' + g.key + '"><td>' + g.name + '</td><td>' + kuNum(g.idpFam) + '</td><td>' + kuNum(g.idpInd) + '</td></tr>';
+      refRows += '<tr data-gov="' + g.key + '"><td>' + g.name + '</td><td>' + kuNum(g.refFam) + '</td><td>' + kuNum(g.refInd) + '</td></tr>';
+    });
+    idpRows += '<tr class="sum-row" data-gov="all"><td>کۆی گشتی</td><td>' + kuNum(sumIdpF) + '</td><td>' + kuNum(sumIdpI) + '</td></tr>';
+    refRows += '<tr class="sum-row" data-gov="all"><td>کۆی گشتی پەنابەرانی ناو خشتە</td><td>' + kuNum(sumRefF) + '</td><td>' + kuNum(sumRefI) + '</td></tr>';
+
+    document.getElementById('geo-idp-tbody').innerHTML = idpRows;
+    document.getElementById('geo-ref-tbody').innerHTML = refRows;
+    document.getElementById('geo-ref-note').innerHTML = '* کۆی گشتی پەنابەران بە هەموو نەتەوەکانەوە: <strong>' + kuNum(s.refInd) + ' تاک (' + kuNum(s.refFam) + ' خێزان)</strong>.';
+
+    // Camps page
+    const idpInInd = idpCamps.reduce((a, b) => a + Number(b.individuals), 0);
+    const refInInd = refCamps.reduce((a, b) => a + Number(b.individuals), 0);
+    const countBy = (type, gov) => d.camps.filter(c => c.type === type && c.gov === gov).length;
+
+    document.getElementById('c-idp-cnt').textContent = kuNum(idpCamps.length);
+    document.getElementById('c-ref-cnt').textContent = kuNum(refCamps.length);
+    document.getElementById('c-idp-ind').textContent = kuNum(idpInInd);
+    document.getElementById('c-ref-ind').textContent = kuNum(refInInd);
+
+    const top10All = [...d.camps].sort((a, b) => b.individuals - a.individuals).slice(0, 8)
+      .map(c => ({ label: c.name, value: c.individuals }));
+    renderTopBars('camps-top10-bars', top10All, 'rank-fill-gold');
+
+    document.getElementById('camps-count-tbody').innerHTML =
+      '<tr><td>کەمپی IDP</td><td>' + kuNum(countBy('IDP','Erbil')) + '</td><td>' + kuNum(countBy('IDP','Slemani')) + '</td><td>' + kuNum(countBy('IDP','Duhok')) + '</td><td>' + kuNum(idpCamps.length) + '</td></tr>' +
+      '<tr><td>کەمپی پەنابەر</td><td>' + kuNum(countBy('Refugee','Erbil')) + '</td><td>' + kuNum(countBy('Refugee','Slemani')) + '</td><td>' + kuNum(countBy('Refugee','Duhok')) + '</td><td>' + kuNum(refCamps.length) + '</td></tr>' +
+      '<tr class="sum-row"><td>کۆی گشتی</td><td>' + kuNum(countBy('IDP','Erbil')+countBy('Refugee','Erbil')) + '</td><td>' + kuNum(countBy('IDP','Slemani')+countBy('Refugee','Slemani')) + '</td><td>' + kuNum(countBy('IDP','Duhok')+countBy('Refugee','Duhok')) + '</td><td>' + kuNum(totCamps) + '</td></tr>';
+
+    renderCampsTable();
+
+    // Funding page
+    const f = d.funding;
+    document.getElementById('fund-yearly').textContent = '$ ' + kuNum(f.yearly);
+    document.getElementById('fund-daily').textContent = '$ ' + kuNum(f.daily);
+    document.getElementById('bk-f-daily').textContent = '$ ' + kuNum(f.daily);
+    document.getElementById('bk-f-monthly').textContent = '$ ' + kuNum(f.monthly);
+    document.getElementById('bk-f-yearly').textContent = '$ ' + kuNum(f.yearly);
+    document.getElementById('funding-tbody').innerHTML =
+      '<tr><td>ڕۆژانە</td><td>$ ' + kuNum(f.daily) + '</td></tr>' +
+      '<tr><td>مانگانە</td><td>$ ' + kuNum(f.monthly) + '</td></tr>' +
+      '<tr class="sum-row"><td>ساڵانە</td><td>$ ' + kuNum(f.yearly) + '</td></tr>';
+
+    applyHeroColors(false);
+    applyTabColors(false, true);
+  }
+
+  function renderCampsTable() {
+    const tbody = document.getElementById('all-camps-tbody');
+    const filtered = APP_DATA.camps.filter(c => {
+      const mt = currentCampType === 'all' || c.type === currentCampType;
+      const mg = currentCampGov === 'all' || c.gov === currentCampGov;
+      return mt && mg;
+    });
+
+    let html = '', sumF = 0, sumI = 0;
+    filtered.forEach((c, i) => {
+      sumF += Number(c.families);
+      sumI += Number(c.individuals);
+      const cls = c.type === 'IDP' ? 'tag-idp' : 'tag-ref';
+      const lbl = c.type === 'IDP' ? 'ئاوارە (IDP)' : 'پەنابەر';
+      html += '<tr>' +
+        '<td>' + kuNum(i + 1) + '</td>' +
+        '<td><span class="' + cls + '">' + lbl + '</span></td>' +
+        '<td>' + govKuName(c.gov) + '</td>' +
+        '<td>' + c.district + '</td>' +
+        '<td><strong>' + c.name + '</strong></td>' +
+        '<td>' + kuNum(c.families) + '</td>' +
+        '<td>' + kuNum(c.individuals) + '</td>' +
+      '</tr>';
+    });
+    html += '<tr class="sum-row"><td colspan="5">کۆی گشتی (' + kuNum(filtered.length) + ' کەمپ)</td><td>' + kuNum(sumF) + '</td><td>' + kuNum(sumI) + '</td></tr>';
+    tbody.innerHTML = html;
+  }
+
+  function filterGeo(gov, btn) {
+    btn.parentElement.querySelectorAll('.s-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    ['table-geo-idp', 'table-geo-ref'].forEach(tblId => {
+      document.querySelectorAll('#' + tblId + ' tbody tr').forEach(r => {
+        const rg = r.getAttribute('data-gov');
+        r.style.display = (gov === 'all' || rg === gov || rg === 'all') ? '' : 'none';
+      });
+    });
+    APP_DATA.governorates.forEach(g => {
+      const el = document.getElementById('geo-card-' + g.key);
+      if (el) el.style.opacity = (gov === 'all' || gov === g.key) ? '1' : '0.45';
+    });
+  }
+
+  function renderCharts() {
+    if (typeof Chart === 'undefined') return;
+    Object.keys(charts).forEach(k => {
+      if (charts[k]) {
+        charts[k].destroy();
+        delete charts[k];
+      }
+    });
+    Chart.defaults.font.family = "'Noto Sans Arabic', 'Segoe UI', sans-serif";
+    Chart.defaults.font.size = 11.5;
+    Chart.defaults.color = '#4A6583';
+
+    const tcOv = TAB_COLORS.overview || DEFAULT_TAB_COLORS.overview;
+    const tcGeo = TAB_COLORS.geo || DEFAULT_TAB_COLORS.geo;
+    const tcCamps = TAB_COLORS.camps || DEFAULT_TAB_COLORS.camps;
+    const tcFund = TAB_COLORS.funding || DEFAULT_TAB_COLORS.funding;
+    const trackColor = '#E6EFF8';
+
+    const s = APP_DATA.summary;
+    const govs = APP_DATA.governorates;
+
+    // Semi-circular Arc Gauge 1 (IDP - Overview Tab)
+    const g1 = document.getElementById('gaugeIdp');
+    if (g1 && g1.offsetParent !== null) {
+      const pct1 = s.totInd ? Math.round((s.idpInd / s.totInd) * 100) : 68;
+      charts.g1 = new Chart(g1, {
+        type: 'doughnut',
+        data: {
+          labels: ['IDP', 'باقی'],
+          datasets: [{ data: [pct1, 100 - pct1], backgroundColor: [tcOv.pie1 || tcOv.c1, trackColor], borderWidth: 0 }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          rotation: -90, circumference: 180, cutout: '74%',
+          plugins: { legend: { display: false } }
+        }
+      });
+    }
+
+    // Semi-circular Arc Gauge 2 (Refugee - Overview Tab)
+    const g2 = document.getElementById('gaugeRef');
+    if (g2 && g2.offsetParent !== null) {
+      const pct2 = s.totInd ? Math.round((s.refInd / s.totInd) * 100) : 32;
+      charts.g2 = new Chart(g2, {
+        type: 'doughnut',
+        data: {
+          labels: ['پەنابەر', 'باقی'],
+          datasets: [{ data: [pct2, 100 - pct2], backgroundColor: [tcOv.pie2 || tcOv.c2, trackColor], borderWidth: 0 }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          rotation: -90, circumference: 180, cutout: '74%',
+          plugins: { legend: { display: false } }
+        }
+      });
+    }
+
+    // Left Combo Bar + Line Chart (Overview Tab)
+    const cLeft = document.getElementById('chartOvComboLeft');
+    if (cLeft && cLeft.offsetParent !== null) {
+      charts.cLeft = new Chart(cLeft, {
+        type: 'bar',
+        data: {
+          labels: govs.map(g => g.name),
+          datasets: [
+            { type: 'bar', label: 'کۆی گشتی', data: govs.map(g => g.totalInd), backgroundColor: tcOv.c1, borderRadius: 6 },
+            { type: 'line', label: 'ئاوارەکان (IDP)', data: govs.map(g => g.idpInd), borderColor: tcOv.c2, backgroundColor: tcOv.c2, tension: 0.25, pointRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          layout: { padding: { right: 8, left: 8 } },
+          plugins: { legend: { position: 'bottom', labels: { usePointStyle: true } } },
+          scales: { y: { ticks: { callback: function(v) { return (v/1000) + 'K'; } } } }
+        }
+      });
+    }
+
+    // Right Step Bar Chart (Overview Tab)
+    const cRight = document.getElementById('chartOvStepRight');
+    if (cRight && cRight.offsetParent !== null) {
+      let running = 0;
+      const stepRanges = APP_DATA.nationalities.map(n => {
+        const start = running;
+        running += Number(n.count) || 0;
+        return [start, running];
+      });
+      charts.cRight = new Chart(cRight, {
+        type: 'bar',
+        data: {
+          labels: APP_DATA.nationalities.map(n => n.name),
+          datasets: [{
+            label: 'کۆکردنەوەی پەنابەران',
+            data: stepRanges,
+            borderRadius: 6,
+            backgroundColor: APP_DATA.nationalities.map((_, idx) => idx % 2 === 0 ? tcOv.c2 : tcOv.c1)
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          layout: { padding: { right: 8, left: 8 } },
+          plugins: { legend: { display: false } },
+          scales: { y: { ticks: { callback: function(v) { return (v/1000) + 'K'; } } } }
+        }
+      });
+    }
+
+    // Geo Pie & Bar (Geo Tab)
+    const gPie = document.getElementById('chartGovPie');
+    if (gPie && gPie.offsetParent !== null) {
+      charts.gPie = new Chart(gPie, {
+        type: 'doughnut',
+        data: {
+          labels: govs.map(g => g.name + ' (' + kuNum(g.share) + '٪)'),
+          datasets: [{ data: govs.map(g => g.totalInd), backgroundColor: [tcGeo.c1, tcGeo.c2, tcGeo.th], borderWidth: 3, borderColor: '#FFFFFF' }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, cutout: '55%', plugins: { legend: { position: 'bottom' } } }
+      });
+    }
+
+    const gBar = document.getElementById('chartGovBar');
+    if (gBar && gBar.offsetParent !== null) {
+      charts.gBar = new Chart(gBar, {
+        type: 'bar',
+        data: {
+          labels: govs.map(g => g.name),
+          datasets: [
+            { label: 'ئاوارە (IDP)', data: govs.map(g => g.idpInd), backgroundColor: tcGeo.c1, borderRadius: 6 },
+            { label: 'پەنابەر', data: govs.map(g => g.refInd), backgroundColor: tcGeo.c2, borderRadius: 6 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          layout: { padding: { right: 8, left: 8 } },
+          plugins: { legend: { position: 'bottom' } },
+          scales: { y: { ticks: { callback: function(v) { return (v/1000) + 'K'; } } } }
+        }
+      });
+    }
+
+    // Camps In/Out Bar (Camps Tab)
+    const cInOut = document.getElementById('chartCampsInOut');
+    if (cInOut && cInOut.offsetParent !== null) {
+      const campSum = (type, k) => APP_DATA.camps.filter(c => c.type === type && c.gov === k).reduce((a, b) => a + Number(b.individuals), 0);
+      charts.cInOut = new Chart(cInOut, {
+        type: 'bar',
+        data: {
+          labels: govs.map(g => g.name),
+          datasets: [
+            { label: 'IDP ناو کەمپ', data: govs.map(g => campSum('IDP', g.key)), backgroundColor: tcCamps.c1, borderRadius: 6 },
+            { label: 'پەنابەر ناو کەمپ', data: govs.map(g => campSum('Refugee', g.key)), backgroundColor: tcCamps.c2, borderRadius: 6 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          layout: { padding: { right: 8, left: 8 } },
+          plugins: { legend: { position: 'bottom' } },
+          scales: { y: { ticks: { callback: function(v) { return (v/1000) + 'K'; } } } }
+        }
+      });
+    }
+
+    // Funding Bar (Funding Tab)
+    const cFund = document.getElementById('chartFunding');
+    if (cFund && cFund.offsetParent !== null) {
+      const f = APP_DATA.funding;
+      charts.cFund = new Chart(cFund, {
+        type: 'bar',
+        data: {
+          labels: ['ڕۆژانە', 'مانگانە', 'ساڵانە'],
+          datasets: [{ label: 'بودجە ($)', data: [f.daily, f.monthly, f.yearly], backgroundColor: [tcFund.c1, tcFund.c2, tcFund.th], borderRadius: 8 }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          layout: { padding: { right: 8, left: 8 } },
+          plugins: { legend: { display: false } },
+          scales: { y: { ticks: { callback: function(v) { return v >= 1000000 ? '$' + (v/1000000) + 'M' : '$' + (v/1000) + 'K'; } } } }
+        }
+      });
+    }
+  }
+
+  /* Convert Chart.js canvases to static PNGs during print */
+  function canvasesToImagesForPrint() {
+    document.querySelectorAll('.page.active canvas').forEach(canvas => {
+      try {
+        const img = document.createElement('img');
+        img.src = canvas.toDataURL('image/png');
+        img.className = 'print-chart-img';
+        canvas.style.display = 'none';
+        canvas.parentNode.appendChild(img);
+      } catch (e) {}
+    });
+  }
+
+  function restoreCanvasesAfterPrint() {
+    document.querySelectorAll('.print-chart-img').forEach(img => img.remove());
+    document.querySelectorAll('canvas').forEach(canvas => { canvas.style.display = ''; });
+  }
+
+  window.onbeforeprint = canvasesToImagesForPrint;
+  window.onafterprint = restoreCanvasesAfterPrint;
+
+  function openEditor() {
+    const d = APP_DATA;
+    document.getElementById('in-title').value = d.title;
+    document.getElementById('in-subtitle').value = d.subtitle;
+    document.getElementById('in-period').value = d.period;
+    document.getElementById('in-footer').value = d.footer;
+
+    document.getElementById('in-idp-ind').value = d.summary.idpInd;
+    document.getElementById('in-idp-fam').value = d.summary.idpFam;
+    document.getElementById('in-ref-ind').value = d.summary.refInd;
+    document.getElementById('in-ref-fam').value = d.summary.refFam;
+    document.getElementById('in-tot-ind').value = d.summary.totInd;
+    document.getElementById('in-tot-fam').value = d.summary.totFam;
+    document.getElementById('in-new-idp').value = d.summary.newIdp;
+    document.getElementById('in-ret-idp').value = d.summary.retIdp;
+    document.getElementById('in-new-ref').value = d.summary.newRef;
+    document.getElementById('in-ret-ref').value = d.summary.retRef;
+
+    document.getElementById('edit-nat-tbody').innerHTML = d.nationalities.map((n, i) =>
+      '<tr><td><input type="text" id="nat-name-' + i + '" value="' + n.name + '"></td><td><input type="number" id="nat-cnt-' + i + '" value="' + n.count + '"></td></tr>'
+    ).join('');
+
+    document.getElementById('edit-geo-tbody').innerHTML = d.governorates.map((g, i) =>
+      '<tr><td><strong>' + g.name + '</strong></td>' +
+        '<td><input type="number" id="geo-tot-' + i + '" value="' + g.totalInd + '"></td>' +
+        '<td><input type="number" id="geo-shr-' + i + '" value="' + g.share + '"></td>' +
+        '<td><input type="number" id="geo-if-' + i + '" value="' + g.idpFam + '"></td>' +
+        '<td><input type="number" id="geo-ii-' + i + '" value="' + g.idpInd + '"></td>' +
+        '<td><input type="number" id="geo-rf-' + i + '" value="' + g.refFam + '"></td>' +
+        '<td><input type="number" id="geo-ri-' + i + '" value="' + g.refInd + '"></td></tr>'
+    ).join('');
+
+    renderEditCampsRows();
+
+    document.getElementById('in-fund-daily').value = d.funding.daily;
+    document.getElementById('in-fund-monthly').value = d.funding.monthly;
+    document.getElementById('in-fund-yearly').value = d.funding.yearly;
+
+    document.getElementById('editModal').classList.add('open');
+  }
+
+  function renderEditCampsRows() {
+    document.getElementById('edit-camps-tbody').innerHTML = APP_DATA.camps.map(c =>
+      '<tr>' +
+        '<td><select class="ec-type"><option value="IDP"' + (c.type==='IDP'?' selected':'') + '>IDP</option><option value="Refugee"' + (c.type==='Refugee'?' selected':'') + '>پەنابەر</option></select></td>' +
+        '<td><select class="ec-gov"><option value="Duhok"' + (c.gov==='Duhok'?' selected':'') + '>دهۆک</option><option value="Erbil"' + (c.gov==='Erbil'?' selected':'') + '>هەولێر</option><option value="Slemani"' + (c.gov==='Slemani'?' selected':'') + '>سلێمانی</option></select></td>' +
+        '<td><input type="text" class="ec-dist" value="' + c.district + '"></td>' +
+        '<td><input type="text" class="ec-name" value="' + c.name + '"></td>' +
+        '<td><input type="number" class="ec-fam" value="' + c.families + '"></td>' +
+        '<td><input type="number" class="ec-ind" value="' + c.individuals + '"></td>' +
+        '<td><button class="btn-rm" type="button">×</button></td>' +
+      '</tr>'
+    ).join('');
+  }
+
+  function closeEditor() { document.getElementById('editModal').classList.remove('open'); }
+
+  function applyEdits() {
+    APP_DATA.title = document.getElementById('in-title').value;
+    APP_DATA.subtitle = document.getElementById('in-subtitle').value;
+    APP_DATA.period = document.getElementById('in-period').value;
+    APP_DATA.footer = document.getElementById('in-footer').value;
+
+    APP_DATA.summary = {
+      idpInd: Number(document.getElementById('in-idp-ind').value) || 0,
+      idpFam: Number(document.getElementById('in-idp-fam').value) || 0,
+      refInd: Number(document.getElementById('in-ref-ind').value) || 0,
+      refFam: Number(document.getElementById('in-ref-fam').value) || 0,
+      totInd: Number(document.getElementById('in-tot-ind').value) || 0,
+      totFam: Number(document.getElementById('in-tot-fam').value) || 0,
+      newIdp: Number(document.getElementById('in-new-idp').value) || 0,
+      retIdp: Number(document.getElementById('in-ret-idp').value) || 0,
+      newRef: Number(document.getElementById('in-new-ref').value) || 0,
+      retRef: Number(document.getElementById('in-ret-ref').value) || 0
+    };
+
+    APP_DATA.nationalities.forEach((n, i) => {
+      n.name = document.getElementById('nat-name-' + i).value;
+      n.count = Number(document.getElementById('nat-cnt-' + i).value) || 0;
+    });
+
+    APP_DATA.governorates.forEach((g, i) => {
+      g.totalInd = Number(document.getElementById('geo-tot-' + i).value) || 0;
+      g.share = Number(document.getElementById('geo-shr-' + i).value) || 0;
+      g.idpFam = Number(document.getElementById('geo-if-' + i).value) || 0;
+      g.idpInd = Number(document.getElementById('geo-ii-' + i).value) || 0;
+      g.refFam = Number(document.getElementById('geo-rf-' + i).value) || 0;
+      g.refInd = Number(document.getElementById('geo-ri-' + i).value) || 0;
+    });
+
+    const newCamps = [];
+    document.querySelectorAll('#edit-camps-tbody tr').forEach(tr => {
+      newCamps.push({
+        type: tr.querySelector('.ec-type').value,
+        gov: tr.querySelector('.ec-gov').value,
+        district: tr.querySelector('.ec-dist').value,
+        name: tr.querySelector('.ec-name').value,
+        families: Number(tr.querySelector('.ec-fam').value) || 0,
+        individuals: Number(tr.querySelector('.ec-ind').value) || 0
+      });
+    });
+    APP_DATA.camps = newCamps;
+
+    APP_DATA.funding = {
+      daily: Number(document.getElementById('in-fund-daily').value) || 0,
+      monthly: Number(document.getElementById('in-fund-monthly').value) || 0,
+      yearly: Number(document.getElementById('in-fund-yearly').value) || 0
+    };
+
+    try {
+      localStorage.setItem('KRI_DASHBOARD_NEW_MODEL_V2', JSON.stringify(APP_DATA));
+    } catch (e) {}
+    renderDashboard();
+    closeEditor();
+    showToast('گۆڕانکارییەکان بە سەرکەوتوویی جێبەجێ کران.');
+  }
+
+  function resetDefaultData() {
+    APP_DATA = JSON.parse(JSON.stringify(DEFAULT_DATA));
+    HERO_COLORS = JSON.parse(JSON.stringify(DEFAULT_HERO_COLORS));
+    TAB_COLORS = JSON.parse(JSON.stringify(DEFAULT_TAB_COLORS));
+    try {
+      localStorage.removeItem('KRI_DASHBOARD_NEW_MODEL_V2');
+      localStorage.removeItem('KRI_DASHBOARD_HERO_COLORS_V2');
+      localStorage.removeItem('KRI_DASHBOARD_TAB_COLORS_V2');
+    } catch (e) {}
+    renderDashboard();
+    openEditor();
+    showToast('هەموو داتاکان و ڕەنگەکان گەڕێندرانەوە بۆ دۆخی سەرەتا.');
+  }
+
+  function downloadUpdatedHTML(fromModal) {
+    if (fromModal) applyEdits();
+    restoreCanvasesAfterPrint();
+    const docClone = document.documentElement.cloneNode(true);
+    const modal = docClone.querySelector('#editModal');
+    if (modal) modal.classList.remove('open');
+    const extPanel = docClone.querySelector('#extColorPanel');
+    if (extPanel) extPanel.classList.remove('open');
+    const toast = docClone.querySelector('#toastMsg');
+    if (toast) toast.style.display = 'none';
+
+    const scriptEl = docClone.querySelector('#dashboard-data-script');
+    if (scriptEl) {
+      scriptEl.textContent = 'const DEFAULT_DATA = ' + JSON.stringify(APP_DATA, null, 2) + ';\nconst DEFAULT_HERO_COLORS = ' + JSON.stringify(HERO_COLORS, null, 2) + ';\nconst DEFAULT_TAB_COLORS = ' + JSON.stringify(TAB_COLORS, null, 2) + ';';
+    }
+
+    const blob = new Blob(['<!DOCTYPE html>\n' + docClone.outerHTML], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'KRI_Humanitarian_Dashboard_NewModel.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast('فایلی HTML بە داتا و ڕەنگە نوێیەکانەوە دابەزێنرا.');
+  }
+
+  document.getElementById('openEditorBtn').addEventListener('click', openEditor);
+
+  document.getElementById('toggleColorBarBtn').addEventListener('click', () => {
+    const panel = document.getElementById('extColorPanel');
+    if (panel) panel.classList.toggle('open');
+  });
+
+  document.getElementById('closeColorBarBtn').addEventListener('click', () => {
+    const panel = document.getElementById('extColorPanel');
+    if (panel) panel.classList.remove('open');
+  });
+
+  document.getElementById('resetColorsOnlyBtn').addEventListener('click', () => {
+    HERO_COLORS = JSON.parse(JSON.stringify(DEFAULT_HERO_COLORS));
+    TAB_COLORS = JSON.parse(JSON.stringify(DEFAULT_TAB_COLORS));
+    try {
+      localStorage.removeItem('KRI_DASHBOARD_HERO_COLORS_V2');
+      localStorage.removeItem('KRI_DASHBOARD_TAB_COLORS_V2');
+    } catch (e) {}
+    applyHeroColors(false);
+    applyTabColors(false, true);
+    showToast('هەموو ڕەنگەکان گەڕێندرانەوە بۆ دۆخی سەرەتا.');
+  });
+
+  document.querySelectorAll('#extColorTabsBar .ext-c-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#extColorTabsBar .ext-c-tab').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.ext-c-section').forEach(s => s.classList.remove('active'));
+      btn.classList.add('active');
+      const target = document.getElementById(btn.getAttribute('data-csec'));
+      if (target) target.classList.add('active');
+    });
+  });
+
+  document.querySelectorAll('.preset-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      HERO_COLORS.sheetStart = btn.getAttribute('data-bg1');
+      HERO_COLORS.sheetEnd = btn.getAttribute('data-bg2');
+      applyHeroColors(true);
+    });
+  });
+
+  ['bg', 'border', 'text'].forEach(prop => {
+    const inp = document.getElementById('hero-box-' + prop);
+    if (inp) {
+      inp.addEventListener('input', (e) => {
+        HERO_COLORS[prop] = e.target.value;
+        applyHeroColors(true);
+      });
+    }
+  });
+
+  const inpSheetStart = document.getElementById('sheet-bg-start');
+  if (inpSheetStart) {
+    inpSheetStart.addEventListener('input', (e) => {
+      HERO_COLORS.sheetStart = e.target.value;
+      applyHeroColors(true);
+    });
+  }
+
+  const inpSheetEnd = document.getElementById('sheet-bg-end');
+  if (inpSheetEnd) {
+    inpSheetEnd.addEventListener('input', (e) => {
+      HERO_COLORS.sheetEnd = e.target.value;
+      applyHeroColors(true);
+    });
+  }
+
+  ['overview', 'geo', 'camps', 'funding'].forEach(tabKey => {
+    ['bg', 'th', 'c1', 'c2', 'pie1', 'pie2'].forEach(prop => {
+      const inp = document.getElementById('tc-' + tabKey + '-' + prop);
+      if (inp) {
+        inp.addEventListener('input', (e) => {
+          TAB_COLORS[tabKey][prop] = e.target.value;
+          if (prop === 'pie1' && charts.g1) {
+            charts.g1.data.datasets[0].backgroundColor[0] = e.target.value;
+            charts.g1.update();
+            try { localStorage.setItem('KRI_DASHBOARD_TAB_COLORS_V2', JSON.stringify(TAB_COLORS)); } catch (err) {}
+          } else if (prop === 'pie2' && charts.g2) {
+            charts.g2.data.datasets[0].backgroundColor[0] = e.target.value;
+            charts.g2.update();
+            try { localStorage.setItem('KRI_DASHBOARD_TAB_COLORS_V2', JSON.stringify(TAB_COLORS)); } catch (err) {}
+          } else {
+            applyTabColors(true, true);
+          }
+        });
+      }
+    });
+  });
+
+  document.getElementById('topDownloadBtn').addEventListener('click', () => downloadUpdatedHTML(false));
+  document.getElementById('printBtn').addEventListener('click', () => {
+    canvasesToImagesForPrint();
+    setTimeout(() => {
+      window.print();
+      setTimeout(restoreCanvasesAfterPrint, 500);
+    }, 100);
+  });
+  document.getElementById('closeEditorBtn').addEventListener('click', closeEditor);
+  document.getElementById('applyEditsBtn').addEventListener('click', applyEdits);
+  document.getElementById('resetDataBtn').addEventListener('click', resetDefaultData);
+  document.getElementById('downloadHtmlBtn').addEventListener('click', () => downloadUpdatedHTML(true));
+
+  document.getElementById('addCampRowBtn').addEventListener('click', () => {
+    const tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td><select class="ec-type"><option value="IDP">IDP</option><option value="Refugee">پەنابەر</option></select></td>' +
+      '<td><select class="ec-gov"><option value="Duhok">دهۆک</option><option value="Erbil">هەولێر</option><option value="Slemani">سلێمانی</option></select></td>' +
+      '<td><input type="text" class="ec-dist" placeholder="قەزا"></td>' +
+      '<td><input type="text" class="ec-name" placeholder="ناوی کەمپ"></td>' +
+      '<td><input type="number" class="ec-fam" value="0"></td>' +
+      '<td><input type="number" class="ec-ind" value="0"></td>' +
+      '<td><button class="btn-rm" type="button">×</button></td>';
+    document.getElementById('edit-camps-tbody').appendChild(tr);
+  });
+
+  document.getElementById('edit-camps-tbody').addEventListener('click', (e) => {
+    if (e.target && e.target.classList.contains('btn-rm')) {
+      const row = e.target.closest('tr');
+      if (row) row.remove();
+    }
+  });
+
+  document.querySelectorAll('#mainSegTabs .seg-tab').forEach(btn => {
+    btn.addEventListener('click', () => showPage(btn.getAttribute('data-page'), btn));
+  });
+
+  document.querySelectorAll('#modalTabsBar .m-nav-btn').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.m-panel').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('#modalTabsBar .m-nav-btn').forEach(t => t.classList.remove('active'));
+      const pane = document.getElementById(tab.getAttribute('data-pane'));
+      if (pane) pane.classList.add('active');
+      tab.classList.add('active');
+    });
+  });
+
+  document.querySelectorAll('#geoFilterGroup .s-btn').forEach(btn => {
+    btn.addEventListener('click', () => filterGeo(btn.getAttribute('data-gov'), btn));
+  });
+
+  document.querySelectorAll('#campTypeFilterGroup .s-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.parentElement.querySelectorAll('.s-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentCampType = btn.getAttribute('data-ctype');
+      renderCampsTable();
+    });
+  });
+
+  document.querySelectorAll('#campGovFilterGroup .s-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.parentElement.querySelectorAll('.s-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentCampGov = btn.getAttribute('data-cgov');
+      renderCampsTable();
+    });
+  });
+
+  renderDashboard();
+})();
+</script>
+
+</body></html>
